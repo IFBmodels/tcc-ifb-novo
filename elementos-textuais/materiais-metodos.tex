@@ -38,7 +38,7 @@ A utilização do GitHub Actions é gratuita para repositórios públicos e exec
 
 A \figurename{ \ref{fig:custo-github-actions}} apresenta a tabela com os limites de armazenamento e minutos de execução gratuitos conforme o tipo de conta do usuário ou instituição.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Tabela de armazenamento e minutos gratuitos por tipo de conta}
     \includegraphics[width=0.8\textwidth]{figuras/custo-github-actions.png}
@@ -56,7 +56,7 @@ Um modelo de gerenciamento de \textit{branchs} é um conjunto de boas práticas 
 
 O modelo de gerenciamento de \textit{branchs} GitFlow foi proposto por Vincent Driessen em 2010 e inspirado em outros modelos já existentes\cite{gitflow}. A base desse modelo de gerenciamento é baseado em duas \textit{branches} principais: \textit{master} e \textit{develop}, conforme apresentado na \figurename{ \ref{fig:githubflow-main-develop}}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Principais \textit{branches} do modelo GitFlow}
     \includegraphics[width=0.4\textwidth]{figuras/gitflow-main-develop.png}
@@ -74,7 +74,7 @@ No modelo GitFlow, as \textit{branches} de suporte ao desenvolvimento são as se
 
 A \textit{branch feature} é ramificada diretamente da \textit{branch develop} e utilizada para desenvolver novas funcionalidades para a aplicação. Geralmente, esse tipo de \textit{branch} existe apenas localmente no repositório local do desenvolvedor. Após o término do desenvolvimento da funcionalidade, é realizado o \textit{merge} com a \textit{branch develop}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Exemplo de \textit{branch feature}}
     \includegraphics[width=0.2\textwidth]{figuras/gitflow-feature.png}
@@ -96,7 +96,7 @@ Nessa \textit{branch}, são realizadas atividades como a correção de bugs, a a
 
 As \textit{branches hotfix} são ramificadas diretamente da \textit{branch master} e possuem muitas semelhanças com a \textit{branch release}. No entanto, as \textit{branches hotfix} são criadas para realizar correções na planejadas. Dessa forma, as \textit{branches hotfix} são criadas para gir problemas críticos que foram identificados na versão em produção. Assim, após a correção do problema ser feita, é realizado o \textit{merge} da \textit{branch hotfix} com a \textit{branch develop} e com a \textit{branch master}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Exemplo de \textit{branch hotfix}}
     \includegraphics[width=0.4\textwidth]{figuras/gitflow-hotfix.png}
@@ -114,7 +114,7 @@ O Versionamento Semântico é um conjunto simples de regras e requisitos que def
 
 O Versionamento Semântico segue uma estrutura numérica composta por tres números separados por ponto conforme apresentado na \figurename{ \ref{fig:semver-structure}}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Estrutura do Versionamento Semântico}
     \includegraphics[width=0.4\textwidth]{figuras/semVer.pdf}

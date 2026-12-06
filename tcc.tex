@@ -25,7 +25,10 @@ brazil				% o último idioma é o principal do documento
 \usepackage{pdfpages}
 \usepackage{tikz}
 \usepackage{xurl}
-\usepackage{minted}
+\usepackage[newfloat]{minted}
+\SetupFloatingEnvironment{listing}{name=Código, listname=Lista de códigos}
+\counterwithout{listing}{chapter}
+\providecommand*{\listingautorefname}{Código}
 
 \begin{document}
 
