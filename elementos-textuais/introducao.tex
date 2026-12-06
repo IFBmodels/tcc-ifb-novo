@@ -93,29 +93,17 @@ de execução dos programas gabaritos para facilitar a visualização dos result
 
 \section{Objetivos}
 
-O objetivo geral deste trabalho é evoluir e refatorar a arquitetura interna da ferramenta de formatação DS Contest Tools, tornando a aplicação mais robusta, flexível e de fácil manutenção para apoiar os elaboradores de problemas de programação competitiva na criação, geração e distribuição de pacotes de problemas.
+O objetivo geral deste trabalho é evoluir e refatorar a ferramenta de formatação DS Contest Tools, tornando a aplicação mais robusta, flexível e de fácil manutenção para apoiar os elaboradores de problemas de programação competitiva na criação, geração e distribuição de pacotes de problemas.
 
-Para alcançar esse propósito, definem-se os seguintes objetivos específicos:
+Para alcançar esse propósito, os seguintes objetivos específicos foram definidos:
 
 \begin{enumerate}
-    \item Customizar o formato do PDF gerado pela ferramenta, por meio da refatoração do módulo gerador de enunciados, de modo que o elaborador possa escolher o modelo mais adequado ao tipo de evento a ser realizado.
+    \item Disponibilizar formatos diferentes de PDFs gerados pela ferramenta, por meio da refatoração do módulo gerador de enunciados, de modo que o elaborador possa escolher o modelo mais adequado ao tipo de evento a ser realizado.
     \item Implementar um fluxo automatizado de \textit{deploy} utilizando o GitHub Actions\footnote{\url{https://docs.github.com/pt/actions}} para disponibilizar a ferramenta no repositório PyPI\footnote{\url{https://pypi.org/}} sempre que uma nova versão for lançada.
     \item Criar uma esteira de integração contínua no GitHub Actions para verificar a integridade da aplicação (instalação e \textit{build} do pacote) e a documentação da versão no arquivo \texttt{CHANGELOG.md}.
-    \item Realizar a conversão de problemas do formato da DS Contest Tools para o formato exigido pela plataforma CD-MOJ.
+    \item Realizar a conversão de problemas do formato da DS Contest Tools para o formato da plataforma CD-MOJ.
 \end{enumerate}
 
 \section{Estrutura do Trabalho}
 
-Além desta introdução, este trabalho está organizado em cinco capítulos. No
-\autoref{chp:fundamentacao-teorica}, são apresentados os conceitos fundamentais sobre
-programação competitiva, juízes eletrônicos, ferramentas de formatação, controle de
-versionamento, entrega contínua e refatoração de código. O
-\autoref{chp:ds-contest-tools} apresenta a ferramenta DS Contest Tools como estava antes das
-contribuições deste trabalho, detalhando sua estrutura e seus principais
-componentes. No \autoref{chp:materiais-metodos}, são expostos os materiais, as
-ferramentas e os procedimentos metodológicos adotados no desenvolvimento e na
-validação da evolução proposta. O \autoref{chp:resultados} apresenta os resultados
-obtidos em cada frente de evolução, acompanhados de sua discussão crítica frente ao
-referencial teórico. Por fim, o \autoref{chp:consideracoes-finais} sintetiza as
-conclusões do trabalho, registra suas limitações e elenca propostas de trabalhos
-futuros.
+Este trabalho está organizado em cinco capítulos. No \autoref{chp:fundamentacao-teorica}, são apresentados os conceitos necessários para o entendimento sobre programação competitiva, juízes eletrônicos, a plataforma CD-MOJ e ferramentas de formatação de problemas. O \autoref{chp:ds-contest-tools} apresenta a ferramenta DS Contest Tools como estava antes das contribuições deste trabalho, detalhando sua estrutura e seus principais componentes. No \autoref{chp:materiais-metodos}, são expostos os materiais, as ferramentas e os procedimentos metodológicos adotados no desenvolvimento e na validação da evolução proposta. O \autoref{chp:resultados} apresenta os resultados obtidos em cada frente de evolução, acompanhados de sua discussão crítica frente ao referencial teórico. Por fim, o \autoref{chp:consideracoes-finais} sintetiza os assuntos abordados pelo trabalho, apresenta suas limitações e elenca propostas de trabalhos futuros.
