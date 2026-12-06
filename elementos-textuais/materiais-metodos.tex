@@ -1,0 +1,162 @@
+\chapter{Materiais e Métodos}
+
+Neste capítulo, serão apresentados os materiais e métodos utilizados para a implementação das melhorias propostas para a ferramenta DS Contest Tools.
+
+\section{GitHub Actions}
+
+O GitHub Actions é uma ferramenta de automação de fluxo de trabalho que permite automatizar tarefas como a compilação, a execução de testes automatizados e a inicialização do \textit{pipeline} de implantação \cite{github-actions}. Essa ferramenta é baseada em fluxos de trabalhos que podem ser disparados de forma automática quando determinado evento ocorre no repositório do GitHub ou de forma manual, quando a execução do fluxo de trabalho necessita de uma análise prévia do responsável pelo repositório.
+
+\subsection{Componentes do GitHub Actions}
+
+O GitHub Actions é compostos por fluxos de trabalho, eventos, trabalhos, executores e ações.
+
+\myparagraph{Fluxos de trabalho}
+
+O fluxo de trabalho é um processo automatizado configurável por meio de um arquivo YAML e disponibilizado no repositório. O fluxo de trabalho poderá ser acionado automaticamente quando um evento ocorrer no repositório, como, por exemplo, uma solicitação de \textit{pull request}, ou manualmente. Um repositório pode possuir vários fluxos de trabalho configurados que, no entanto, poderão ser disparados por eventos distintos.
+
+\myparagraph{Eventos}
+
+Um evento é uma atividade que acontece no repositório que dispara a execução de um fluxo de trabalho. Entre eventos capazes de disparar automaticamente um fluxo de trabalho podemos mencionar: \textit{push}, \textit{pull request}, \textit{issue}, entre outros. Ainda, um fluxo de trabalho pode ser acionado de forma manual.
+
+\myparagraph{Trabalhos}
+
+Um trabalho é um conjunto de etapas definidas em um fluxo de trabalho executadas por um mesmo executor. Cada etapa pode ser um script de shell ou uma ação que será executado. As etapas executadas em um mesmo executor são realizadas na ordem definida no fluxo de trabalho e dependem uma da outra. Como todas as etapas são executadas no mesmo executor, é possível compartilhar dados entre elas. 
+
+Ainda, é possível configurar dependências para um trabalho, com isso um trabalho somente será executado quando todas as suas depêndencias forem executadas com sucesso. Deve-se ressaltar que trabahlos que não possuem dependências entre si são executados de forma paralela.
+
+\myparagraph{Ações}
+
+Uma ação é uma aplicação disponibilizada na plataforma GitHub Actions que executa um conjunto de tarefas complexas e que pode ser reutilizada em diferentes fluxos de trabalhos e por repositórios diferentes. A ação poder ser utilizada para reduzir a quantidade de código duplicado em um fluxo de trabalho. Por fim, o usuário pode criar suas próprias ações e disponibilizá-las para utilização pela comunidade por meio do GitHub Marketplace.
+
+\myparagraph{Executores}
+
+Um executor é uma máquina virtual em que as etapas de um trabalho são executadas. Cada vez que uma fluxo de trabalho é disparado, uma nova máquina virtual é provisionada para execução do trabalho. O Github Actions disponibiliza três ambientes de execução: Ubuntu Linux, Microsoft Windows e macOS. O ambiente de execução é configurado no arquivo YAML que define o fluxo de trabalho. Por fim, a plataforma GitHub Actions permite que outros ambientes de execução sejam configurados.
+
+\subsection{Custos de utilização do GitHub Actions}
+
+A utilização do GitHub Actions é gratuita para repositórios públicos e executores padrões e para aqueles auto-hospedados\cite{github-actions-cost}. Por sua vez, para repositórios privados, é disponibilizado uma quantidade de armazenamento e minutos de execução gratuitos. Deve-se observar que qualquer uso além dos limites gratuitos disponibilizados serão faturados.
+
+A \figurename{ \ref{fig:custo-github-actions}} apresenta a tabela com os limites de armazenamento e minutos de execução gratuitos conforme o tipo de conta do usuário ou instituição.
+
+\begin{figure}[H]
+    \centering
+    \caption{Tabela de armazenamento e minutos gratuitos por tipo de conta}
+    \includegraphics[width=0.8\textwidth]{figuras/custo-github-actions.png}
+    \fonte{\citeonline{github-actions-cost}.}
+    \label{fig:custo-github-actions}
+\end{figure}
+
+Nesse contexto, como a ferramenta DS Contest Tools é um projeto de código aberto e o repositório é público, a utilização do GitHub Actions é gratuita para os executores padrões e auto-hospedados.
+
+\subsection{Modelo de Gerenciamento de \textit{branchs}}
+
+Um modelo de gerenciamento de \textit{branchs} é um conjunto de boas práticas e regras estabelecidas com o objetivo de facilitar o trabalho em equipe durante o processo de desenvolvimento de software.
+
+\myparagraph{GitFlow}
+
+O modelo de gerenciamento de \textit{branchs} GitFlow foi proposto por Vincent Driessen em 2010 e inspirado em outros modelos já existentes\cite{gitflow}. A base desse modelo de gerenciamento é baseado em duas \textit{branches} principais: \textit{master} e \textit{develop}, conforme apresentado na \figurename{ \ref{fig:githubflow-main-develop}}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Principais \textit{branches} do modelo GitFlow}
+    \includegraphics[width=0.4\textwidth]{figuras/gitflow-main-develop.png}
+    \fonte{\citeonline{gitflow}.}
+    \label{fig:githubflow-main-develop}
+\end{figure}
+
+A \textit{branch master} é a principal do projeto e aquela que contém o código fonte da versão de produção. Por sua vez, a \textit{develop} é a \textit{branch} em que as versões candidatas são disponibilizadas para posterior entrega em produção. 
+
+Ainda, existem as \textit{branches} de suporte ao desenvolvimento. Essas \textit{branches} são utilizadas para desenvolver funcionalidades específicas e facilitar o trabalho paralelo entre os diversos integrantes do time. Diferente das \textit{branches} principais, elas possuem um tempo de vida definido. Assim, com o fim do desenvolvimento da funcionalidade ou da correção de um problema no sistema, as \textit{brannches} são excluídas.
+
+No modelo GitFlow, as \textit{branches} de suporte ao desenvolvimento são as seguintes: \textit{feature}, \textit{releases} e \textit{hotfixes}. Cada uma dessas \textit{branches} possui uma função específica.
+
+\myparagraph{Feature}
+
+A \textit{branch feature} é ramificada diretamente da \textit{branch develop} e utilizada para desenvolver novas funcionalidades para a aplicação. Geralmente, esse tipo de \textit{branch} existe apenas localmente no repositório local do desenvolvedor. Após o término do desenvolvimento da funcionalidade, é realizado o \textit{merge} com a \textit{branch develop}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Exemplo de \textit{branch feature}}
+    \includegraphics[width=0.2\textwidth]{figuras/gitflow-feature.png}
+    \fonte{\citeonline{gitflow}.}
+    \label{fig:githubflow-feature}
+\end{figure}
+
+
+\myparagraph{Release}
+
+A  \textit{branch release} é ramificada diretamente da \textit{branch develop} 
+e serve como uma preparação para a próxima versão que será disponibilizada em produção. Assim, após verificar que está tudo correto com a versão de \textit{software} que está disponível na \textit{branch release}, é realizado o \textit{merge} com a \textit{branch develop} e com a \textit{branch master}.
+
+
+
+Nessa \textit{branch}, são realizadas atividades como a correção de bugs, a atualização da documentação e a atualização da versão do software. Após a finalização dessas atividades, a \textit{branch release} é \textit{mergeada} com a \textit{branch develop} e com a \textit{branch master}. Ainda, ela fornece suporte para realização de correção \textit{bugs} menores e ajustes finais. Esse tipo de \textit{branch} é criado com o nome da próxima versão do software assim que a \textit{branch develop} reflete quase o estado final da versão que irá para produção.
+
+\myparagraph{Hotfix}
+
+As \textit{branches hotfix} são ramificadas diretamente da \textit{branch master} e possuem muitas semelhanças com a \textit{branch release}. No entanto, as \textit{branches hotfix} são criadas para realizar correções na planejadas. Dessa forma, as \textit{branches hotfix} são criadas para gir problemas críticos que foram identificados na versão em produção. Assim, após a correção do problema ser feita, é realizado o \textit{merge} da \textit{branch hotfix} com a \textit{branch develop} e com a \textit{branch master}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Exemplo de \textit{branch hotfix}}
+    \includegraphics[width=0.4\textwidth]{figuras/gitflow-hotfix.png}
+    \fonte{\citeonline{gitflow}.}
+    \label{fig:githubflow-hotfix}
+\end{figure}
+
+% https://nvie.com/posts/a-successful-git-branching-model/
+
+\subsection{Versionamento Semântico}
+
+O Versionamento Semântico é um conjunto simples de regras e requisitos que definem como será mantido o acompanhamento das versões no desenvolvimento de uma aplicação. Essas regras forma criadas com o objetivo de resolver um problema conhecido como \textit{dependency hell} \cite{semver}. Esse problema ocorre quando o \textit{software} em desenvolvimento começa a apresentar erros ou quebrar devido as versões desatualizadas das bibliotecas utilizadas como dependência da aplicação. Dessa forma, ocorre um bloqueio de versão impede que o desenvolvimento da aplicação prossiga de forma simples e segura.
+
+\subsubsection{Padrão do Versionamento Semântico}
+
+O Versionamento Semântico segue uma estrutura numérica composta por tres números separados por ponto conforme apresentado na \figurename{ \ref{fig:semver-structure}}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Estrutura do Versionamento Semântico}
+    \includegraphics[width=0.4\textwidth]{figuras/semVer.pdf}
+    \fonte{Autor}
+    \label{fig:semver-structure}
+\end{figure}
+
+\myparagraph{\textit{Major}}
+
+O primeiro número representa as versões de compatibilidade, ou seja, sempre que as mudanças realizadas na aplicação tornam-a incompatíveis com as versões anteriores. Assim, essas modificações podem ser denominadas de \textit{breaking change}.
+
+\myparagraph{\textit{Minor}}
+
+O segundo número representa as alterações relacionadas as novas funcionalidades substanciais realizadas na aplicação que, no entanto, não a tornam incompatível com as versões anteriores.
+
+\myparagraph{\textit{Patch}}
+
+O terceiro número representa as alterações relacionadas a correções de \textit{bugs}, melhorias de desempenho da aplicação entre outras modificações que não se refiram novas funcionalidades.
+
+\subsection{Pylint}
+
+Pylint é uma ferramenta de análise estática de código disponível para aplicações que utilizam as versões 2 ou 3 do Python. Essa ferramenta analisa o código sem a necessidade de executá-lo. Ela verifica possíveis erros, reforça a necessidade de utilização das boas práticas de codificação, busca por possíveis \textit{code smells} e faz recomendações sobre melhorias de como o código pode ser refatorado \cite{pylint}.
+
+% \subsection{Padrões de Projetos}
+
+% Utilização do GitHub Actions com o objetivo de automatizar o processo de 
+% atualização do pacote python no PyPI. Além disso, automatizar o processo de 
+% atualização da documentação do pacote no Read the Docs.
+
+% Utilização da ferramenta pylint para análise estática do código fonte para
+% melhorar a qualidade do código e seguir as práticas de programação definidas
+% pelas PEPs.
+
+% Utilização dos metodos e catalogo de refatoração do livro de Martin Fowler para tornar o código mais legível e limpo. Mencionar técnicas utilizadas
+
+% Utilização do Livro de padrões de Projetos tanto do GoF quanto o Head First
+% Design Patterns para melhorar a qualidade do código.
+
+% Utilizar metodologia ágil para o desenvolvimento do projeto, Scrum, Kaban.
+
+% Utilização do Git para controle de versão do código fonte. GitFlow.
+
+% Desenvolvimento de um Hook para o Git para automatizar a verificação de atualizações na branch master.
+
+% Criar cronograma de execução do trabalho

@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36" version="26.0.16">
+  <diagram name="Página-1" id="VC1tQbWe0TsJSTaCgNcL">
+    <mxGraphModel dx="839" dy="360" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-11" value="" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=light-dark(#2176a1, #ededed);fillColor=#dae8fc;strokeColor=#6c8ebf;container=0;" vertex="1" parent="1">
+          <mxGeometry x="-75" y="72" width="286" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-5" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="dXGAwAi_ig68R2UyvCzK-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="127" y="202.5" as="targetPoint" />
+            <mxPoint x="73" y="171" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-9" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.222;exitY=0.983;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;exitPerimeter=0;" edge="1" parent="1" source="dXGAwAi_ig68R2UyvCzK-1" target="dXGAwAi_ig68R2UyvCzK-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-10" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.81;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;exitPerimeter=0;" edge="1" parent="1" source="dXGAwAi_ig68R2UyvCzK-1" target="dXGAwAi_ig68R2UyvCzK-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-1" value="X.Y.Z" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=100;fontStyle=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="-91" y="80" width="311" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-6" value="Major" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=30;fontStyle=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="-69" y="228" width="93" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-7" value="Minor" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=30;fontStyle=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="203" width="84" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dXGAwAi_ig68R2UyvCzK-8" value="Patch" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=30;fontStyle=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="112" y="186" width="99" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

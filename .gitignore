@@ -7,11 +7,16 @@
 *.idx
 *.ilg
 *.ind
+*.listing
 *.lof
 *.log
+*.lol
 *.loq
 *.lot
+*.out
 *.synctex.gz
 *.toc
+_minted-tcc/
+indent.log
 tcc.pdf
 .vscode

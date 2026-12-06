@@ -1,83 +1,125 @@
 \chapter{Introdução}
-% ----------------------------------------------------------
+\label{chp:introduction}
 
-Este documento e seu código-fonte são exemplos de referência de uso da classe
-\textsf{abntex2} e do pacote \textsf{abntex2cite}. O documento 
-exemplifica a elaboração de trabalho acadêmico (tese, dissertação e outros do
-gênero) produzido conforme a ABNT NBR 14724:2011 \emph{Informação e documentação
-- Trabalhos acadêmicos - Apresentação}.
 
-A expressão ``Modelo Canônico'' é utilizada para indicar que \abnTeX\ não é
-modelo específico de nenhuma universidade ou instituição, mas que implementa tão
-somente os requisitos das normas da ABNT. Uma lista completa das normas
-observadas pelo \abnTeX\ é apresentada em \citeonline{abntex2classe}.
+% \begin{quotation}[]{Poul Anderson}
+% I have yet to see any problem, however complicated, which, when looked at in the
+% right way, did not become still more complicated.
+% \end{quotation}
 
-Sinta-se convidado a participar do projeto \abnTeX! Acesse o site do projeto em
-\url{http://www.abntex.net.br/}. Também fique livre para conhecer,
-estudar, alterar e redistribuir o trabalho do \abnTeX, desde que os arquivos
-modificados tenham seus nomes alterados e que os créditos sejam dados aos
-autores originais, nos termos da ``The \LaTeX\ Project Public
-License''\footnote{\url{http://www.latex-project.org/lppl.txt}}.
+As competições de programação são eventos realizados por universidades ou por empresas 
+em que os participantes recebem um conjunto de problemas de programação e devem 
+aplicar conhecimentos de Ciência da Computação para tentar resolvê-los o mais 
+rápido possível e de forma eficiente \cite{competitive-programming-4}. 
+Os problemas 
+propostos aos competidores são divididos em diversas categorias como matemática, grafos,
+programação dinâmica, divisão e conquista, entre outros. A participação nessas competições 
+ocorre em equipes de três pessoas e o objetivo é resolver o maior número de problemas no menor
+tempo possível.
 
-Encorajamos que sejam realizadas customizações específicas deste exemplo para
-universidades e outras instituições --- como capas, folha de aprovação, etc.
-Porém, recomendamos que ao invés de se alterar diretamente os arquivos do
-\abnTeX, distribua-se arquivos com as respectivas customizações.
-Isso permite que futuras versões do \abnTeX~não se tornem automaticamente
-incompatíveis com as customizações promovidas. Consulte
-\citeonline{abntex2-wiki-como-customizar} para mais informações.
+A participação em competições de programação promove nos competidores o 
+desenvolvimento do pensamento computacional, o aperfeiçoamento da lógica de 
+programação, a resolução de problemas sob pressão e, ainda, permite que os 
+participantes desenvolvam suas habilidades de trabalhar em equipe \cite{sbc}. 
+Pelo fato de testar diversas competências importantes para atuação 
+na área de tecnologia, diversas empresas utilizam desafios de programação
+como uma das etapas de seleção de candidados. Entre as empresas que utilizam 
+essa etapa podem ser citadas Meta, Amazon, Netflix, Google, Microsoft, Apple, Uber, entre 
+outras \cite{cracking-the-code}.
 
-Este documento deve ser utilizado como complemento dos manuais do \abnTeX\ 
-\cite{abntex2classe,abntex2cite,abntex2cite-alf} e da classe \textsf{memoir}
-\cite{memoir}. 
+No Brasil, a competição mais tradicional é a Maratona de Programação 
+organizada pela Sociedade Brasileira de Computação (SBC), que promove o 
+evento desde o ano de 1996. A maratona de Programação da SBC surgiu das competições regionais 
+classificatórias para as etapas mundiais da maratona de programação do 
+\textit{International Collegiate Programming Contest}, ICPC e compõe a 
+classificatória sulamericana do evento. \cite{sbc}.
 
-Esperamos, sinceramente, que o \abnTeX\ aprimore a qualidade do trabalho que
-você produzirá, de modo que o principal esforço seja concentrado no principal:
-na contribuição científica.
+As competições de programação, podem ocorrer tanto de forma presencial como 
+também de forma remota. Contudo, independente da forma em que a competição é 
+realizada, algum tipo de plataforma digital deve ser utilizada para hospedar 
+o evento, pois seria muito oneroso para os organizadores verificar as soluções 
+submetidas por todos os candidatos manualmente. O principal componente integrante 
+das plataformas para a realização de competições é o juiz eletrônico, que 
+consiste em uma ferramenta responsável por manter o placar de classificação dos 
+competidores e automatizar todo o processo de recebimento, compilação, execução 
+e veredito da solução proposta pelo usuário \cite{online-judge-systems}.
 
-Equipe \abnTeX 
+% \section[Componentes de um problema de programação competitiva]{Componentes de um problema de programação competitiva}
 
-Lauro César Araujo
+% Seria interessante colocar a referência para a documentação do polygon
+% https://polygon.codeforces.com/static/polygon.rtf?ccid=729c4437b0220c6904d611542d616733
 
-% ----------------------------------------------------------
-% PARTE
-% ----------------------------------------------------------
-% \part{Preparação da pesquisa}
-% ----------------------------------------------------------
+Os componentes de um problema de programação competitiva são os seguintes:
+descrição do problema, casos de teste, geradores de casos de teste, validadores 
+dos casos de teste, respostas para os casos de teste e corretores automáticos. 
 
-% ---
-% Capitulo com exemplos de comandos inseridos de arquivo externo 
-% ---
-% \input{abntex2-modelo-input-comandos}
-% ---
+A descrição do problema corresponde ao enunciado do problema em que são definidos 
+o problema a ser resolvido, a definição do tipo de entrada com a respectiva restrição 
+e a definição do tipo de saída com a descrição da restrição. Os casos de teste são as 
+entradas que serão enviadas para a solução proposta com objetivo de gerar uma saída que 
+será comparada com a resposta esperada. Os geradores de casos de teste são \textit{scripts} 
+que geram arquivos de entrada para o problema de forma automatizada. Por sua vez, 
+os validadores verificam se os casos de testes gerados estão cumprindo com as restrições 
+estabelecidas para o problema. As respostas para o problema são geradas a partir dos 
+casos de testes com a solução correta proposta pelo elaborador do problema. Por fim, 
+o corretor automatizado é responsável por verificar se as respostas geradas pela solução 
+proposta pelo usuário está correta quando comparada com a resposta esperada.
 
-\chapter{Conteúdos específicos do modelo de trabalho acadêmico}\label{cap_trabalho_academico}
+Além disso, os elaboradores de problemas de programação competitiva devem se preocupar 
+em colocar seus problemas no formato correto para que o juiz online consiga hospedar de 
+forma correta o problema. Nesse ponto, surge um novo problema, pois os juízes online não 
+seguem um padrão comum de formatação. Assim, caso os organizadores desejem utilizar um 
+problema já existente em uma plataforma diferente, é necessário que o problema seja 
+convertido para a plataforma que será utilizada para realização do evento.
 
-\section{Quadros}
+Com isso, podemos perceber que a criação de um problema de programação competitiva 
+é bem complexa e demanda muito esforço do elaborador do problema. Além disso, existe uma 
+barreira entre as diversas plataformas de juízes online, pois não existe um padrão 
+de formatação adotado por elas. Por isso, a criação de uma ferramenta capaz de 
+automatizar uma parte do processo de criação e formatação do problema para as diversas 
+plataformas de juízes seria uma grande contribuição para a comunidade de programação 
+competitiva.
 
-Este modelo vem com o ambiente \texttt{quadro} e impressão de Lista de quadros 
-configurados por padrão. Verifique um exemplo de utilização:
+A ferramenta, cuja evolução e manutenção, é objeto desse trabalho é a DS Contest Tools\cite{ds-contest-tools}. Ela foi 
+desenvolvida pelo Prof. Daniel Saad Nunes e teve sua primeira versão no ano de 2018 com o objetivo 
+de auxiliar na formatação dos problemas nas competições organizados no Distrito Federal e, também, 
+como apoio para as disciplinas de programação nos Cursos Superiores do \textit{campus} Taguatinga 
+do Instituto Federal de Brasília. Nessa primeira versão, a DS-Contest-Tools possuía as funcionalidades 
+de exportar pacotes para o formato BOCA\cite{boca}, que consiste em um sistema de gerenciamento de 
+competiçoes de programação e é utilizado na realização da Maratona de Programação da SBC.
 
-\begin{quadro}[htb]
-\caption{\label{quadro_exemplo}Exemplo de quadro}
-\begin{tabular}{|c|c|c|c|}
-	\hline
-	\textbf{Pessoa} & \textbf{Idade} & \textbf{Peso} & \textbf{Altura} \\ \hline
-	Marcos & 26    & 68   & 178    \\ \hline
-	Ivone  & 22    & 57   & 162    \\ \hline
-	...    & ...   & ...  & ...    \\ \hline
-	Sueli  & 40    & 65   & 153    \\ \hline
-\end{tabular}
-\fonte{Autor.}
-\end{quadro}
 
-Este parágrafo apresenta como referenciar o quadro no texto, requisito
-obrigatório da ABNT. 
-Primeira opção, utilizando \texttt{autoref}: Ver o \autoref{quadro_exemplo}. 
-Segunda opção, utilizando  \texttt{ref}: Ver o Quadro \ref{quadro_exemplo}.
+Posteriormente, em 2022, a ferramenta DS Contest Tools foi evoluída por meio do Programa de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI)
+que tiveram como participantes Matheus Loiola Pinto Curado e o autor desse trabalho. Durante a execução do projeto de pesquisa,
+foram implementadas novas funcionalidades na ferramenta, como exportação e importação dos pacotes do 
+\textit{Polygon} mediante a utilização da API disponibilizada pela plataforma, conversão de problemas para a 
+plataforma SQTPM \cite{sqtpm}, construção de página \textit{web} com a documentação da ferramenta e produção de relatório
+de execução dos programas gabaritos para facilitar a visualização dos resultados.
 
-% ----------------------------------------------------------
-% PARTE
-% ----------------------------------------------------------
-\part{Referenciais teóricos}
-% ---------------------------------------------------------
+% mencionar a possibilidade de evolução da ferramenta para disponibilizar outras funcionalidades
+% deixar claro o motivo da funcionalidades propostas
+% Discorrer melhor sobre as melhorias que podem ser feitas na ferramenta
+% CD-MOJ
+% Diferentes formatos de PDF
+
+Nesse contexto, a proposta desse trabalho é evoluir a ferramenta de formatação DS Contest Tools com o objetivo de 
+disponibilizar novas funcionalidades que possam auxiliar os elaboradores de problemas de programação competitiva. 
+Dentre as funcionalidades propostas estão a implementação de suporte a ferramentas do tipo \textit{grader}, customização 
+do formato do PDF para suprir as necessidades dos diversos tipos de eventos organizados, implementação de fluxo 
+automatizado de envio para o repositório do PYPI\footnote{https://pypi.org/} para permitir que as atualizações 
+realizadas futuramente possam ser mais rapidamente disponibilizadas para os usuários, criação de fluxo de integração 
+contínua para verificar se as novas funcionalidades implementadas não afetaram o funcionamento correto da aplicação e 
+evitar a indisponibilidade da aplicação. Além disso, tornar a aplicação mais robusta e flexível de forma que se torne 
+mais simples e rápida a implementação de novas funcionalidades. Dessa forma, a evolução terá como principal ponto a refatoração do 
+código fonte da aplicação e a implementação de novas funcionalidades.
+
+Os objetivos específicos são:
+
+\begin{enumerate}
+      \item Melhorar o suporte aos problemas do tipo grader para a plataforma CD-MOJ.
+      \item Customização do formato do PDF gerado pela ferramenta de formatação para que o elaborador possa escolher o formato conforme o tipo de evento a ser realizado.
+      \item  Implementação de fluxo automatizado de \textit{deploy} com a utilização da ferramenta GitHub
+      Actions\footnote{https://docs.github.com/pt/actions} para disponibilização da ferramenta 
+      no repositório PYPI sempre que for lançada nova versão.
+      \item Criação de fluxo de integração contínua para verificar se as novas funcionalidades implementadas não afetaram o funcionamento da aplicação.
+\end{enumerate}

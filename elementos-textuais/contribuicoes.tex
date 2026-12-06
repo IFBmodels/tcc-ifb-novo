@@ -1,0 +1,47 @@
+\chapter{Propostas de Contribuições à ferramenta}
+
+\section{Melhoria do suporte aos problemas do tipo grader para a plataforma CD-MOJ}
+
+O CD-MOJ utiliza \textit{scripts} nas fases de pré-compilação, compilação e execução do programa. O \textit{script} de pré-compilação é responsável por copiar o \textit{makefile} do problema do tipo \textit{grader} e o programa esqueleto criados pelo elaborador do problema para a jaula. Por sua vez, o \textit{script} de compilação executá o \textit{makefile} com o objetivo de linkar a submissão do usuário com o código esqueleto, formando o executável. Por fim, o script de execução executará o executável produzido. 
+
+Dessa forma, será implementado um fluxo de automatização na ferramenta DS Contest Tools para criação do \textit{makefile}, do \textit{script} de pré-compilação e do \textit{script} compilação, tornando mais simples assim a exportação dos problemas do tipo grader para a plataforma CD-MOJ.
+
+\section{Customização do formato do PDF gerado pela ferramenta de formatação para que o elaborador possa escolher o formato conforme o tipo de evento a ser realizado}
+
+A ferramenta DS Contest Tools gera apenas um formato de PDF para os problemas. O objetivo da implementação dessa funcionalidade é permitir que o usuário da ferramenta escolha diferentes formatos de PDF disponibilizados para a criação de um caderno de problemas. Inicialmente, a ideia é disponibilizar, além do formato já existente, o formato utilizado na Maratona de Programação da SBC, o formato utilizado pelo Codeforces e o formato utilizado pela plataforma AtCoder. Para isso, será necessário refatorar o código responsável pela geração do PDF para que ele seja mais flexível e permita a adição de novos formatos de problemas.
+
+\section{Implementação de fluxo automatizado de \textit{deploy} }
+
+A implementação de um fluxo automatizado de \textit{deploy} será realizada com a utilização da ferramenta GitHub Actions, que possui integração nativa com os repositórios de códigos disponiblizados no GitHub. Com esse fluxo, será possível realizar a disponibilização das versões mais recentes da ferramenta DS Contest Tools de forma rápida e eficiente. Ainda, tornará muito mais simples a instalação pelo usuário final.
+
+\section{Criação de fluxo de integração contínua para verificação de novas funcionalidades implementadas}
+
+A criação de um fluxo automatizado de integração contínua será implementado com a utilização da ferramenta GitHub Actions. Esse fluxo será responsável por verificar se as novas funcionalidades implementadas não afetaram o funcionamento correto da aplicação. Isso será feito por meio da execução de testes automatizados sempre que houver uma nova versão. Dessa forma, será possível garantir que as alterações realizadas na aplicação não afetaram o correto funcionamento da ferramenta.
+
+\section{Cronograma de Execução}
+
+O cronograma de entrega dos objetivos propostos para o trabalho será o seguinte:
+
+\begin{table}[h!]
+\centering
+\caption{Cronograma de atividades.}
+\begin{tabular}{|>{\bfseries}m{13cm}|*{3}{c|}}
+\hline
+\multicolumn{1}{|c|}{\textbf{Atividades}} & \multicolumn{3}{c|}{\textbf{Meses}} \\
+\hline
+ & \textbf{5}  & \textbf{6} & \textbf{7} \\
+\hline
+Melhoria do suporte aos problemas do tipo grader para a plataforma CD-MOJ
+ & X & X & \\
+\hline
+Customização do formato do PDF gerado pela ferramenta de formatação para que o elaborador possa escolher o formato conforme o tipo de evento a ser realizado
+  &  & X & X\\
+\hline
+Implementação de fluxo automatizado de \textit{deploy} & &  & X\\
+\hline 
+Criação de fluxo de integração contínua para verificação de novas funcionalidades implementadas &  &  & X\\
+\hline
+Finalização da escrita do Trabalho de Conclusão de Curso &  &  & X\\
+\hline
+\end{tabular}
+\end{table}

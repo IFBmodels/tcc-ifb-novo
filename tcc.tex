@@ -9,11 +9,24 @@ a4paper,			% tamanho do papel.
 %subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
 % -- opções do pacote babel --
 english,			% idioma adicional para hifenização
-brazil				% o último idioma é o principal do documento{ifbtcc}
+brazil				% o último idioma é o principal do documento
 % ----
 % Início do documento
 % ----
 ]{ifbtcc}
+
+% ---
+% Pacotes adicionais utilizados pelo trabalho
+% ---
+\pdfminorversion=7
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage{minted}
+
 \begin{document}
 
 % Seleciona o idioma do documento (conforme pacotes do babel)
@@ -50,7 +63,7 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ---
 % Inserir errata
 % ---
-\include{elementos-pre-textuais/errata.tex}
+%\include{elementos-pre-textuais/errata.tex}
 % ---
 
 % ---
@@ -64,13 +77,13 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ---
 % Dedicatória
 % ---
-\include{elementos-pre-textuais/dedicatoria.tex}
+%\include{elementos-pre-textuais/dedicatoria.tex}
 % ---
 
 % ---
 % Agradecimentos
 % ---
-\include{elementos-pre-textuais/agradecimentos.tex}
+%\include{elementos-pre-textuais/agradecimentos.tex}
 % ---
 
 % ---
@@ -99,7 +112,7 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ---
 % inserir lista de quadros
 % ---
-\include{elementos-pre-textuais/lista-de-quadros.tex}
+%\include{elementos-pre-textuais/lista-de-quadros.tex}
 % ---
 
 % ---
@@ -111,13 +124,13 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ---
 % inserir lista de abreviaturas e siglas
 % ---
-\include{elementos-pre-textuais/lista-de-abreviaturas.tex}
+%\include{elementos-pre-textuais/lista-de-abreviaturas.tex}
 % ---
 
 % ---
 % inserir lista de símbolos
 % ---
-\include{elementos-pre-textuais/lista-de-simbolos.tex}
+%\include{elementos-pre-textuais/lista-de-simbolos.tex}
 % ---
 
 % ---
@@ -133,25 +146,37 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ----------------------------------------------------------
 \textual
 
-% ----------------------------------------------------------
-% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
-% ----------------------------------------------------------
+% ---
+% Capítulo 1 — Introdução
+% ---
 \include{elementos-textuais/introducao.tex}
 
 % ---
-% Capitulo de revisão de literatura
+% Capítulo 2 — Fundamentação Teórica
 % ---
-\include{elementos-textuais/revisao-de-literatura.tex}
+\include{elementos-textuais/fundamentacao-teorica.tex}
 
 % ---
-% primeiro capitulo de Resultados
+% Capítulo 3 — DS Contest Tools
 % ---
-\include{elementos-textuais/resultados.tex}
+\include{elementos-textuais/ds-contest-tools.tex}
 
 % ---
-% Conclusão
+% Capítulo 4 — Materiais e Métodos
 % ---
-\include{elementos-textuais/conclusao.tex}
+\include{elementos-textuais/materiais-metodos.tex}
+
+% ---
+% Capítulo 5 — Propostas de Contribuições (a ser substituído por resultados.tex conforme plano)
+% ---
+\include{elementos-textuais/contribuicoes.tex}
+%\include{elementos-textuais/resultados.tex}
+
+% ---
+% Capítulo 6 — Considerações Finais
+% ---
+%\include{elementos-textuais/consideracoes-finais.tex}
+
 % ----------------------------------------------------------
 % ELEMENTOS PÓS-TEXTUAIS
 % ----------------------------------------------------------
@@ -179,12 +204,12 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % Inicia os apêndices
 % ---
 
-\begin{apendicesenv}
-
-% Imprime uma página indicando o início dos apêndices
-\partapendices
-\include{elementos-pos-textuais/apendice.tex}
-\end{apendicesenv}
+%\begin{apendicesenv}
+%
+%% Imprime uma página indicando o início dos apêndices
+%\partapendices
+%\include{elementos-pos-textuais/apendice.tex}
+%\end{apendicesenv}
 % ---
 
 
@@ -195,19 +220,19 @@ brazil				% o último idioma é o principal do documento{ifbtcc}
 % ---
 % Inicia os anexos
 % ---
-\begin{anexosenv}
-
-% Imprime uma página indicando o início dos anexos
-\partanexos
-
-\include{elementos-pos-textuais/anexo.tex}
-
-\end{anexosenv}
+%\begin{anexosenv}
+%
+%% Imprime uma página indicando o início dos anexos
+%\partanexos
+%
+%\include{elementos-pos-textuais/anexo.tex}
+%
+%\end{anexosenv}
 
 %---------------------------------------------------------------------
 % INDICE REMISSIVO
 %---------------------------------------------------------------------
-\include{elementos-pos-textuais/indice-remissivo.tex}
+%\include{elementos-pos-textuais/indice-remissivo.tex}
 %---------------------------------------------------------------------
 
 \end{document}

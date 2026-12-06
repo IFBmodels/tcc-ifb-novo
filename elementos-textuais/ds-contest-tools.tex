@@ -1,0 +1,195 @@
+\chapter{DS Contest Tools}
+
+% \section{Introdução}
+
+A DS Contest Tools é uma ferramenta de interface de linha de comandos desenvolvida para auxiliar a preparação de competições de programação. Essa ferramenta foi inspirada no conjunto de ferramentas cptools\footnote{https://github.com/edsomjr/competitive-problems-tools} elaborada pelo Prof. Edson Alves (UnB/FCTE). Diferente da cptools, a ferramenta DS Contest Tools se baseia na biblioteca \textit{testlib}\footnote{https://github.com/MikeMirzayanov/testlib} utilizada na plataforma Polygon\footnote{https://polygon.codeforces.com/} para a preparação de problemas de programação.
+
+Nesse sentido, o fluxo de execução e estruturação dos arquivos da ferramenta DS Contest Tools foi muito influenciada pelo Polygon. No entanto, a DS Contest Tools objetiva ser uma ferramenta mais completa, pois além de possuir as funcionalidades disponibilizadas pela plataforma Polygon, ela permite a geração de cadernos de problemas para realização de eventos de programação, a conversão de problemas para as plataformas BOCA e para a SQTPM\footnote{https://github.com/gptelles/sqtpm}.
+
+Essa ferramenta de formatação de problemas foi idealizada pelo Professor Daniel Saad com o objetivo de auxiliar a organização das competições de programação no âmbito do Distrito Federal e, ainda, como apoio ao ensino das disciplinas de programação ministradas nos cursos superiores do \textit{campus} Taguatinga. Com isso,  inicialmente a funcionalidade principal da aplicação era auxilixar na escrita de problemas, geração de casos de teste, criação dos PDFs e conversão de pacotes para o formato do BOCA. No entanto, com o passar do tempo, surgiu a necessidade de aprimoramento da ferramenta com o objetivo de corrijir alguns \textit{bugs} recorrentes e, também adicionar novas funcionalidades, como a conversão de problemas para o formato do SQTPM e a possibilidade de baixar problemas do Polygon e convertê-los para o formato da DS Contest Tools. Nesse contexto, o professor Daniel Saad propos a evolução  desse \textit{software} mediante o Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) com o apoio do Conselho Nacional de Desenvolvimento Científico e Tecnológico. Com isso, a ferramenta DS Contest Tools foi aprimorada com a adição de novas funcionalidades, como a viabilização de comunicação via API Rest com a plataforma Polygon, refatoração do código da ferramenta com o objetivo de tornar sua manutenção e evolução mais rápida e confiável, documentação das funcionalidades existentes, produção de relatório de execução dos programas gabaritos entre outras funcionalidades.
+
+A descrição completa das funcionalidades da DS Contest Tools pode ser encontrada no domínio https://danielsaad.com/ds-contest-tools/, criado durante o Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI). Nessa seção, será apresentado como a ferramenta DS Contest Tools está estruturada e como ela pode ser utilizada para a preparação de competições de programação.
+
+\section{Instalação}
+
+Atualmente, existem duas formas de utilização da ferramenta DS Contest Tools. A primeira 
+forma seria utilizar diretamente o código fonte disponível no repositório. A segunda opção 
+de utilização da ferramenta seria gerar o pacote de instalação da aplicação e, após isso, 
+instalar a aplicação com a utilização do gerenciador de pacotes do Python.
+
+\section{Inicialização de um problema}
+
+A inicialização de um problema é a primeira etapa para iniciar a formatação. Com a utilização da ferramenta DS Contest Tools, isso é realizado com a utilização da \textit{flag} \textit{init} seguida do nome do problema a ser criado. A partir disso, a ferramenta cria a estrutura de diretórios e arquivos necessários para a formatação de um problema. A árvore de diretórios criada na inicialização de um problema é a seguinte:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.8]{figuras/folders-tree.pdf}
+    \caption{Árvore de diretórios e arquivos criada na inicialização de um problema}
+    \label{fig:tree-init}
+\end{figure}
+
+
+\section{Formatação de um problema}
+
+% Descrever o interador dos tipos de problemas
+% https://codeforces.com/blog/entry/45307
+% https://www.geeksforgeeks.org/interactive-problems-in-competitive-programming/
+% https://quangloc99.github.io/posts/polygon-codeforces-tutorial/
+
+% Descrever os componentes necessários ao fluxo
+A formatação de um problema de programação competitiva abrange a elaboração de componentes necessários para a formatação de um problema. Dependendo da plataforma de elaboração utilizada, esses componentes podem variar, mas em geral, na elaboração de problemas de programação competitiva, é necessário definir um contexto para o problema a ser resolvido com a determinação dos limites e formatos esperados de entrada e saída, elaborar soluções que gerem respostas corretas, incorretas, extrapolem os limites de memória ou tempo de execução, criar um programa que produza casos de teste de forma automatizada, definir um corretor para o problema proposto e, por fim, elaborar um validador para os testes gerados. Ainda, para problemas interativos, será necessário elaborar um programa especial denominado interador. 
+
+Na ferramenta DS Contest Tools,a construção de um problema é feita a partir dos seguintes componentes:
+
+\myparagraph{Contextualização e definição do domínio do problema}
+
+A contextualização do problema é o componente em que o elaborador do problema descreve o problema a ser resolvido com o máximo de detalhes possíveis. Essa descrição deve ser clara e objetiva de forma com que o competidor consiga compreender o problema proposto e implementar uma solução que seja capaz de solucionar o problema. Nesse contexto, a contextualização deve conter a definição do formato de entrada e saída esperados, as restrições do problema, como, por exemplo, o limite de memória máximo que pode ser utilizado, o tempo limite de execução e se a entrada é numérica ou textual. Ainda, podemos dividir a contextualização em quatro partes: descrição, entrada, saída e notas sobre o 
+problema. Ainda, pode-se mencionar a existência de uma parte relativa ao tutorial do problema, que é opcional. Essa compartimentalização busca apenas facilitar a elaboração do problema, pois, na execução da aplicação, essas partes são unidas em um único arquivo de descrição do problema e gerado o PDF.
+
+\myparagraph{Arquivo de configuração}
+
+O arquivo de configuração é utilizado para armazenar todas as informações relacionadas ao problema. Nesse sentido, deve-se observar que para cada problema elaborado existe um arquivo de configuração em que serão definidas informações como o nome do problema, o tipo de problema, as restrições de memória e tempo de execução, as soluções para o problema, entre outras informações. Assim, apenas com o correto preenchimento desse arquivo é possível a formatação de um problema com a utilização da ferramenta DS Contest Tools. 
+
+A estrutura do arquivo de configuração adotado pela ferramenta DS Contest Tools é a seguinte: 
+
+\begin{minted}[fontsize=\footnotesize, baselinestretch=1, xleftmargin=0.23\textwidth]{json}
+{
+    "version": "1.0",
+    "problem": {
+        "title": "",
+        "event": "",
+        "time_limit": 1.0,
+        "memory_limit_mb": 256,
+        "input_file": "stdin",
+        "output_file": "stdout",
+        "interactive": false,
+        "grader": false,
+        "subject": {
+            "en_us": [
+                ""
+            ],
+            "pt_br": [
+                ""
+            ],
+            "es": [
+                ""
+            ]
+        }
+    },
+    "author": {
+        "name": "",
+        "affiliation": "",
+        "country": "",
+        "email": ""
+    },
+    "build": {
+        "run_generator": true,
+        "run_validator": true,
+        "produce_outputs": true,
+        "run_checker": true,
+        "run_all_solutions": true,
+        "run_specific_solution": "",
+        "generate_io_only": false,
+        "generate_pdf_only": false,
+        "cpu_count": 0,
+        "build_pdf": true,
+        "pdf_format": "ds-contest-tools",
+        "io_samples": 3
+    },
+    "solutions": {
+        "main-ac": "",
+        "alternative-ac": [],
+        "wrong-answer": [],
+        "time-limit": [],
+        "time-limit-or-ac": [],
+        "time-limit-or-memory-limit": [],
+        "memory-limit": [],
+        "presentation-error": [],
+        "runtime-error": []
+    },
+    "polygon_config": {
+        "id": ""
+    },
+    "boca_config": {
+        "time_limit": 1,
+        "number_of_repetitions": 1,
+        "maximum_memory_mb": 512,
+        "maximum_output_size_kb": 24096
+    }
+}
+\end{minted}
+
+\myparagraph{Tipos de Soluções}
+
+% Descrever o que é cada tipo de resultado na fundamentação teórica
+As soluções são programas elaborados tanto pelo autor do problema quanto por colaboradores em que se espera que produzam um tipo de resposta especificada no arquivo de configuração do problema. Nesse sentido, podem ser elaboradas soluções em que o resultado esperado seja solução correta, solução incorreta, solução que extrapole o limite de memória, solução que extrapole o tempo de execução ou que ocorra um erro durante a execução do programa. Para a solução correta, podem ser disponibilizadas mais de uma solução, contudo apenas uma poderá ser marcada como solução principal e a essa solução é obrigatória. O programa correspondente a solução principal é utilizado, juntamente com as entradas geradas de forma automatizada, para verificar se a solução proposta pelo participante está correta. Apesar de na inicialização de um problema ser gerado um arquivo para elaboração de um programa gabarito na linguagem C++, a ferramenta DS Contest Tools permite a implementação de programas nas linguagens C, C++, Python 3 e Java.
+
+\myparagraph{Gerador de Casos de Testes}
+
+% https://codeforces.com/testlib acessado em 13/08/2024
+% https://codeforces.com/blog/entry/18291 acessado 13/08/2024
+
+% Script de gerar casos de teste
+% Multigenerator - utiliza a mesma seed para gerar casos de testes. Ideal chamar várias vezes o script de teste
+O Gerador de Casos de Testes é um programa auxiliar que permite gerar uma quantidade massiva de casos de testes de forma automatizada. Na ferramenta DS Contest Tools, a implementação do gerador de casos de testes é realizada com a utilização da biblioteca \textit{testlib} e um arquivo de script responsável por realizar a chamada do programa gerador e fornecer a \textit{seed}. 
+
+\myparagraph{Validador}
+
+Programa utilizado com objetivo de validar se os testes gerados de forma automatizada estão corretos e satisfazem as restrições definidas na descrição do problema. É extremamente recomendado a utilização do validador, pois dessa forma evita-se que casos de testes que não estejam em conformidade com as restrições definidas para o problemas serão identificadas e corrigidas antes da disponibilização do problema para os competidores.
+
+\myparagraph{Corretor}
+
+Programa responsável por realizar a comparação entre as respostas esperadas e as respostas produzidas pelos programas elaborados pelos competidores. Ele recebe como entrada os casos de testes criados pelo gerador de casos de testes, o programa submetido pelo candidato e as respostas esperadas. Com essas informações, ele realiza a comparação entre a saída produzida pelo programa submetido dado uma entrada e a saída esperada para aquele caso de testes. Dessa forma, ele consegue determinar se o programa submetido produziu a resposta correta.
+
+\myparagraph{Interador}
+
+Em problemas interativos, o elaborador do problema também deverá implementar um programa especial denominado interador, responsável por realizar a comunicação entre a solução elaborada pelo competidor participante e o juiz. O interador é responsável por realizar a comunicação entre a submissão do competidor e o juiz, de forma que a saída do interador é enviada como entrada para a solução submetida pelo participante e a saída do programa submetido é enviada como entrada para o interador. Assim, o interador realiza a comunicação entre o competidor e o juiz de forma dinâmica, em que o competidor deve ser capaz de analisar as respostas enviadas pelo juiz e alterar seu comportamento de acordo com as respostas recebidas.
+
+% Padronizar os nomes com os dos títulos
+% Mudar a ordem do Makefile
+% Incluir o relatório de execução dos programas gabaritos
+
+\begin{figure}[H]
+    \centering
+    \caption{Fluxo de execução da formatação de um problema}
+    \includegraphics[scale=0.6]{figuras/ds-contest-tools.pdf}
+    \label{fig:fluxo-problema}
+\end{figure}
+
+\section{Geração dos Cadernos de Problemas}
+
+A ferramenta DS Contest Tools permite a geração tanto do caderno completo para a realização de uma competição de programação quanto a geração de um caderno individual para um problema específico. Atualmente, apenas é possível a geração de cadernos com a estrutura padrão definida para a ferramenta de formatação.
+
+\section{Conversão de problemas}
+
+A formatação de um problema de programação competitiva do zero nem sempre é necessária, já que a ferramenta DS Contest Tools permite baixar um pacote do Polygon via API disponibilizada pela plataforma e a conversão automática desses problemas para o formato padrão da ferramenta. Assim, é possível o reaproveitamento de problemas já existentes na plataforma Polygon para a formatação de problemas com a utilização da DS Contest Tools.
+
+Ainda, a partir do formato padrão da ferramenta, o usuário poderá realizar a conversão de problemas para os formatos do BOCA, do SQTM e do Polygon. Para isso, é necessário que o pacote no formato da ferramenta da qual se deseja converter o problema esteja salvo localmente. 
+
+\section{Relatório de execução}
+
+A ferramenta DS Contest Tools permite a geração de um relatório de execução do programas gabaritos. Esse relatório é gerado a partir da saída produzida pelos programas gabaritos e é utilizado pelo elaborador do problema para verificar se os programas gabaritos estão produzindo os resultados esperados. O relatório é produzido no formato de um arquivo \textit{html}. As informações contidas nesse relatório são nome da solução, nome do arquivo de entrada, resultado obtido, resultado esperado, tempo de execução e memória utilizada. 
+
+\begin{figure}[H]
+    \centering
+    \caption{Relatório de execução dos programas gabaritos}
+    \includegraphics[width=\textwidth]{figuras/relatorio-ds-contest-tools.png}
+    \label{fig:relatorio-execucao}
+    \fonte{Elaborado pelo autor}
+\end{figure}
+
+\section{Tipos de problemas suportados}
+
+A ferramenta DS Contest Tools oferece suporte a criação e validação de três tipos diferentes de problemas de programação, sendo eles problemas comum, problemas com grader e problemas interativos. A definição do tipo de problema e de todas as informações necessárias para a criação e validação de um problema devem ser realizadas por meio do arquivo de configuração gerado na inicialização de um problema ou na conversão para o padrão de formatação utilizado.
+
+% Colocar em uma subseção
+\subsection{Problemas comuns}
+
+Os problemas comuns são os mais comumente encontrados em competições de programação, em que os competidores recebem a descrição do problema com alguns exemplos de entradas e saídas esperadas e devem implementar um algoritmo que seja capaz de solucionar o problema proposto. 
+
+\subsection{Problemas com Grader}
+Os problemas do tipo grader são aqueles em que o competidor apenas implementa uma função que recebe os parâmetros definidos na descrição do enunciado e deve retornar a resposta esperada. 
+
+\subsection{Problemas interativos}
+
+Os problemas interativos consistem em interações entre o competidor e o juiz de forma dinâmica, em que o algoritmo desenvolvido pelo competidor seja capaz de analisar as respostas enviadas pelo juiz e alterar seu comportamento de acordo com as respostas recebidas.

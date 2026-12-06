@@ -1,0 +1,227 @@
+\chapter{Fundamentação Teórica}
+% Descrever a finalidade do capítulo
+
+% Metodologia Ágil
+% Integração Contínua
+% Testes Automatizados
+% Polygon, Codeforces, BOCA, SQTPM, CD-MOJ
+
+% legenda da abnt fica em cima da figura
+
+\section{Programação Competitiva}
+
+A Programação Competitiva é uma modalidade de competição utilizada para avaliar as habilidades dos competidores de resolverem problemas de computação aplicando conhecimentos de algoritmos e estruturas de dados. 
+
+De acordo com \citeonline{competitive-programming-4}, a diretiva principal da programação competitiva é ``Dado um problema bem conhecido da Ciência da Computação, resolva-o o mais rápido possível''. Nessa definição, é possível notar o componente competitivo dessas modalidades de problemas, em que os competidores, além de colocar em prática seus conhecimentos de Ciência da Computação, devem fazê-lo de forma rápida. Nesse sentido, podemos considerar que a programação competitiva é um esporte mental que permite aos competidores desenvolver plenamente suas habilidades de raciocínio algoritmico e preenche a lacuna entre a teoria e a aplicação prática dos algoritmos.
+
+% Nessas competições, as equipes participantes recebem um caderno com um conjunto 
+
+As competições, geralmente, são organizadas com a participação de diversas equipes, cada uma com três integrantes, que recebem um caderno com um conjunto de problemas divididos em diversas categorias como lógica, matemática, divisão e conquista, programação dinâmica, entre outros. O caderno de questões apresenta uma situação problema, o formato dos dados de entrada e saída e alguns exemplos de casos de teste. A partir dessas informações, os competidores devem desenvolver um algoritmo que resolva o problema proposto.
+
+A solução do problema deve ser implementada em uma linguagem de programação aceita pelo juiz online e submetida a ele, que irá executar a solução enviada com diversos casos de teste secretos para avaliar se a solução proposta cumpriu com os requisitos de tempo de execução, utilização de memória e se apresentou o resultado correto ou não.
+
+A classificação das equipes participantes é feita considerando primeiro a quantidade de problemas resolvidos e, em caso de empate, é considerado qual equipe resolveu os problemas em menos tempo. Ainda, para cada problema submetido e rejeitado pelo juiz online, a equipe é penalizada com um adicional de tempo definido pelo organizador da competição.
+
+No Brasil, a competição de programação mais tradicional é a Maratona de Programação organizada pela Sociedade Brasileira de Computação (SBC), que existe desde o ano de 1996 e constitui a etapa classificatória regional para a competição mundial de programação, a International Collegiate Programming Contest (ICPC). A Maratona de Programação é realizada em diversas instituições de ensino superior do Brasil e conta com a participação de milhares de estudantes de graduação e pós-graduação.
+
+No âmbito internacional, a competição mais tradicional é a ICPC, que é realizada desde o ano de 1977 e conta com a participação de estudantes de graduação de diversas instituições de ensino superior de todo o mundo. A competição é realizada em diversas etapas, sendo a primeira a etapa regional, que classifica as equipes para a etapa mundial. A etapa mundial é realizada em um país diferente a cada ano e conta com a participação de mais de 100 equipes de diversos países.
+
+\section{Juízes Eletrônicos}
+
+Juízes Eletrônicos são programas responsáveis por fornecer mecanismos de submissão e correção automática. Assim, esses sistemas  permitem que os usuários submetam suas soluções para problemas de programação e recebam imediatamente o resultado da execução da solução proposta. A correção da submissão é realizada de forma automatizada, com base em diversos testes unitários secretos que são submetidos ao código elaborado pelo usuário e que avaliam se, com base em um algoritmo principal de resposta, a solução enviada cumpre com os requisitos de tempo de execução, utilização de memória e, principalmente, se apresentou os resultados esperados.
+
+O veredito dos juízes eletrônicos podem ser divididos em duas categorias: acerto, informa que a solução submetida está correta e atende as restrições definidas no problema, e erro, que apresenta alguma informação sobre qual erro foi cometido. Os vereditos mais comuns apresentados pelos juízes online são:   \textit{Accepted} (AC), \textit{Wrong Answer} (WA), \textit{Time Limit Exceeded} (TLE), \textit{Memory Limit Exceeded} (MLE), \textit{Runtime Error} (RE), \textit{Compilation Error} (CE) \cite{codeforces-rules}, entre outros.
+
+\begin{table}[H]
+    \centering
+    \caption{Vereditos dos Juízes Eletrônicos}
+    \begin{tabular}{c|c|p{8cm}}
+        \hline
+        \textbf{Veredito} & \textbf{Sigla} & \textbf{Descrição}                                                            \\
+    \hline
+    \textit{Accepted}              & AC        & O programa submetido está correto e atende aos limites definidos no problema.     \\
+    \hline
+    \textit{Wrong Answer}          & WA        & O programa submetido apresentou resposta incorreta.                               \\
+    \hline
+    \textit{Time Limit Exceeded}   & TLE/TL    & O programa não terminou no tempo determinado nas restrições do problema.          \\
+    \hline
+    \textit{Memory Limit Exceeded} & MLE/ML    & O programa consumiu mais memória do que a determinada nas restrições do problema. \\
+    \hline
+    \textit{Runtime Error}         & RE        & A execução do programa terminou com um código de retorno diferente de 0.          \\
+    \hline
+    \textit{Compilation Error}     & CE        & Erro no momento de compilar o código submetido.                 \\
+    \hline                 
+    \end{tabular}
+\end{table}
+
+
+Esses juízes eletrônicos são utilizados tanto como apoio no ensino de disciplinas de programação, seja nos cursos de Ensino Superior ou em cursos técnicos na área de Tecnologia da Informação, quanto em competições de programação, como em maratonas realizadas por algumas instituições de nível superior como, por exemplo, a Universidade de Brasília (UnB) que realiza a Maratona de Programação unballon\cite{unballoon}, a Maratona SBC de Programação e a International Collegiate Programming Contest (ICPC).
+
+Ainda, os Juízes Eletrônicos podem ser disponibilizados via plataforma web, que nesses casos são denominados Juízes Online. As principais plataformas de juízes online são o Codeforces \cite{codeforces}, o Kattis \cite{kattis}, o Beecrowd \cite{beecrowd-site}, entre outros. No entanto, nem todas as plataformas oferecem ferramentas para a formatação de problemas.
+
+\section{Contest-Driven Meta Online Judge - CD-MOJ}
+
+O Contest-Driven Meta Online Judge (CD-MOJ) consiste em um juiz online responsável por direcionar a execução e verificação de corretuda das soluções propostas pelos usuários para outros juízes online \cite{cd-moj}. Esse sistema foi implementado, administrado e é mantido por Bruno Ribas. O objetivo de desenvolvimento desse juiz online era de prover treinamento às equipes para a Maratona de Programação da Universidade Tecnológica Federal do Paraná (UTFPR).
+
+O CD-MOJ é subdividido em 4 componentes para o usuário final:
+
+\begin{itemize}
+    \item Contest - Componente responsável pela visualização das questões e recebimento das submissões
+    \item Score - Responsável pela exibição do placar atualizado da competição com todos os participantes
+    \item Troca de senha - Trocar a senha de login
+    \item Logout - Encerra a sessão atual.
+\end{itemize}
+
+As linguagens de programação suportadas pelo CD-MOJ são as seguintes: Assembly (SPIM), C, C++, Java, Python 3, Pascal, Shell, Golang, JavaScript, OCaml, RISC-V e Rust.
+
+
+\section{Ferramentas de Formatação}
+
+Ferramentas de Formatação são aplicações que simplificam a criação de problemas de programação competitiva. Essas ferramentas podem ser disponibilizadas por meio de uma plataforma web, como, por exemplo, o Polygon\footnote{https://polygon.codeforces.com/}, como podem ser utilizadas localmente, como é o caso da ferramenta cp-tools\footnote{https://github.com/edsomjr/competitive-problems-tools}. 
+
+
+\subsection{Polygon}
+
+% https://quangloc99.github.io/posts/polygon-codeforces-tutorial/
+O Polygon é uma plataforma de formatação de problemas de programação competitiva para serem disponibilizados no Codeforces. A plataforma foi desenvolvida por Mike Mirzayanov, criador do Codeforces, e possui como missão prover uma plataforma para criação de problemas. O Polygon apoia todo o ciclo de elaboração de problemas a escrita de enunciados, a preparação de dados de teste, a criação de modelos de solução, realizando o julgamento e a validação automática dos problemas \cite{polygon}. 
+
+A \figurename{ \ref{fig:polygon-tela-inicial}} apresenta a tela inicial do Polygon em que são exibidos os problemas que o usuário logado tem acesso.
+
+\begin{figure}[H]
+    \centering
+    \caption{Tela Inicial do Polygon}
+    \includegraphics[width=0.8\textwidth]{figuras/tela-inicial-polygon.png}
+    \label{fig:polygon-tela-inicial}
+\end{figure}
+
+Na \figurename{ \ref{fig:polygon-componentes}} é apresentada a tela de edição de um problema no Polygon. Nessa tela, o usuário pode definir o título do problema, a descrição do problema, o formato da entrada e saída, algumas notas sobre o problema e o tutorial de solução. 
+
+\begin{figure}[H]
+    \centering
+    \caption{Edição de Problema no Polygon}
+    \includegraphics[width=0.8\textwidth]{figuras/plygon-edicao-problema.png}
+    \label{fig:polygon-componentes}
+\end{figure}
+
+Na tela de soluções, apresentada na \figurename{ \ref{fig:polygon-solucoes}}, o usuário pode adicionar soluções para o problema proposto e definir o tipo de veredito esperado para a solução. Ainda, o Polygon permite que o usuário adicione soluções em linguagens como C++, Java, Python, entre outras.
+
+\begin{figure}[H]
+    \centering
+    \caption{Soluções de um problema}
+    \includegraphics[width=0.8\textwidth]{figuras/polygon-solucoes.png}
+    \label{fig:polygon-solucoes}
+\end{figure}
+
+Dessa forma, o Polygon é uma ferramenta completa que fornece ao elaborador todas as ferramentas necessárias para a criação e publicação de problemas de programação competitiva na plataforma Codeforces.
+
+\subsection{cp-tools}
+
+O cp-tools é uma ferramenta de interface de linha de comandos desenvolvida para facilitar a formatação de problemas de programação competitiva. O funcionamento e estruturação dos arquivos da ferramenta foram influenciadas pelo Polygon, nesse sentido é possível perceber muitas similiaridades entre os dois projetoss. Além de permitir a criação de problemas de forma local, a ferramenta objetiva oferecer integração com várias plataformas de juízes online \cite{cp-tools}. Essa ferramenta foi desenvolvida por Edson Alves da Costa Júnior e pode ser obtida no repositório\footnote{https://github.com/edsomjr/competitive-problems-tools} oficial no GitHub.
+
+A primeira integração realizada pela ferramenta cp-tools foi com o formatador de problemas Polygon, que disponibiliza uma API para integração. Ainda, além de permitir a formatação de problemas, essa ferramenta oferece comandos para inicialização com a estrutura básica de arquivos necessários para criação de um problema, permite criar uma versão PDF de um problema exixstente, entre outras funcionalidades.
+
+Por fim, é possível notar no README\footnote{https://github.com/edsomjr/competitive-problems-tools/blob/master/README.md} do projeto no GitHub que existe a intenção de realizar a integração da ferramenta com a plataforma MOJ\footnote{https://moj.naquadah.com.br/cgi-bin/index.sh} e implementação de suporte para problemas interativos.
+
+\section{Sistema de Controle de Versionamento}
+
+Um sistema de controle de versão é responsável por manter as alterações ocorridas no projeto durante o tempo de forma que seja possível, posteriormente, recuperar versões anteriores\cite{git}. Os sistemas de controle de versão são divididos em três tipos: local, centralizado e distribuído. No sistema de controle de versão local, todos os arquivos são gerenciados e versionados apenas no máquina local do usuário. No sistema de controle de versão centralizado, os arquivos são versionados em um servidor central, não havendo espelhamento nas máquinas locais dos usuários. Por fim, no sistema de controle de versão distribuído, os arquivos são versionados tanto no servidor central quanto nas máquinas locais dos usuários, assim, caso ocorra algum problema qualquer repositório poderá ser utilizado para recuperação.
+
+\section{Entrega Contínua}
+
+Entrega Contínua é uma prática de desenvolvimento de software que permite a automação do processo de liberação de um software para um repositório seguido de atomatização da compilação e realização dos testes de unidade e integração executados pela esteria de integração contínua. Ela consiste, basicamente, ema implementação automatizada do processo de compilar o código da aplicação, efetuar a implantação em ambiente de homologação ou produção, realizar os testes automatizados e disponibilizar o software para o usuário final \cite{humble2014entrega}.
+
+\begin{figure}[H]
+    \centering
+    \caption{O pipeline de implantação da Entrega Contínua}
+    \includegraphics[width=1.0\textwidth]{figuras/pipeline-de-implantacao.png}
+    \fonte{\citeonline{humble2014entrega}.}
+    \label{fig:entrega-continua}
+\end{figure}
+
+O funcionamento da Esteira de Entrega Contínua é para cada alteração que é realizada no código fonte, arquivos de configuração, no ambiente ou em qualquer outro compontente da aplicação, uma nova instância do \textit{pipeline} é criada e a aplicação é compilada, testada e implantada em um ambiente de homologação.
+
+Conforme define \citeonline{humble2014entrega}, a Esteira de Entrega contínua possui três objetivos principais. O primeiro é tornar o processo de compilação, implantação, teste e entrega claro para todos o participantes do processo de entrega de software, possiblitando, assim, maior colaboração. O segundo é que torna o processo de feedback mais rápido de modo que os problemas são identificados e resolvidos o mais cedo possível. Por fim, o \textit{pipeline} de implantação permite que as equipes entreguem e implantem software em todos os ambientes disponíves de forma completamente automatizada.
+
+\subsection{Antipadrão Implantar software manualmente}
+
+Antipadrões descrevem soluções que possuem mais efeitos negativos do que positivos. Eles descrevem práticas disfuncionais à resolução de problemas, seguidas de mudanças que podem ser feitas para corrigir esses problemas \cite{neill2011antipatterns}. 
+
+A entrega manual de software é um processo manual em que cada etapa de implantação é realizada individualmente ou por uma equipe. A cada etapa de implantatação é necessário realizar uma verificação para garantir que a implantação está correta.  Os sinais desse antipadrão são:
+
+\begin{itemize}
+    \item Documentação extensa e detalhada sobre o processo de implantação;
+    \item Realização de testes manuais para confirmar que a aplicação está funcionando corretamente;
+    \item Dificuldade em reproduzir o ambiente de produção em outros ambientes.
+    \item Contatos excessivos com a equipe de desenvolvimento para resolver problemas de implantação.
+\end{itemize}
+
+\subsection{Princípios da entrega de software}
+
+A entrega de software é um processo complexo que envolve muitas etapas que, quando realizada de forma incorreta, pode causar atrasos e problemas na disponibilização da aplicação para o usuário final. Para garantir que esse processo seja o menos problemático possível e mais eficiente, \citeonline{humble2014entrega} definiram alguns princípios que se adotados tornam o processo de entrega mais eficaz.
+
+\myparagraph{Criar um processo de confiabilidade e repetitividade de entrega de versão}
+
+Entregar uma nova versão de software em produção deve ser simples e fácil, porque todo o processo de implantação já foi testado diversas vezes. Esse princípio deriva de dois outros princípios: automatize quase tudo e mantenha tudo sobre controle de versão. A repetitividade é garantido e derivado da automatização do proceso de implantação. Por sua vez, a confiabilidade é derivada do controle de versão.
+
+\myparagraph{Automatize quase tudo}
+
+No processo de implantação de uma esteira de entrega contínua, quase todas as etapas podem ser automatizadas, sendo um número mínimo de tarefas que necessitam da interação humana. Nesse sentido, todos os processos que puderem ser automatizados devem ser realizados dessa forma. Assim, erros humanos são minimizados e o processo de implantação é mais rápido.
+
+\myparagraph{Manter tudo sob controle de versão}
+
+Todos os artefatos necessários para compilar, configurar, implantar, testar e entregar uma nova versão do software em produção devem ser mantidas versionadas por um sistema de controle de versão. 
+
+\myparagraph{Se é difícil, faça com mais frequência e amenize o problema}
+
+A integração de código novo é um processo difícil e doloroso. Assim, toda vez que uma nova versão for submetida ao repositório, realize a integração, e faça isso desde o começo do projeto.
+
+\myparagraph{A qualidade deve estar presente desde o início}
+
+A qualidade do código produzido deve ser garantida desde o início do projeto, esse é um princípio definido pelo movimento \textit{Lean}. O lema de W. Edwards Deming era "Construa com qualidade desde o início". Assim, sempre que um erro ou defeito for encontrado, ele deve ser prontamente corrigido. Quanto mais cedo um defeito for encontrado, mais barato será corrigi-lo.
+
+\myparagraph{Pronto quer dizer versão entregue}
+
+Uma funcionalidade só pode ser considerada pronta, quando ela já está disponível para o usuário final.
+
+\myparagraph{Todos são responsáveis pelo processo de entrega}
+
+Idealmente, todos os membros de uma organização são responsáveis pelo processo de entrega de uma aplicação. Esse é um princípio do movimento \textit{DevOps}. Para que isso seja possível, a comunicação entre os integrantes deve ser contínua. 
+
+\myparagraph{Melhoria contínua}
+
+A entrega da primeira versão da aplicação é apenas o primeiro estágio no ciclo de vida de uma aplicação. Após a primeira versão, diversas novas funcinalidades e melhorias serão entregues. Com a evolução da aplicação, o processo de entrega também deve ser melhorado e evoluído.
+
+
+\section{Refatoração}
+
+Refatoração consiste em um processo de alteração de um código fonte com o objetivo de melhorar a sua estrutura interna sem alterar o comportamento da aplicação. Conforme define \citeonline{fowler2020refatoracao}, a refatoração é uma modificação realizada na estrutura interna do \textit{software} para deixá-lo mais fácil de entender e menos custoso para alterar, sem que seu comportamento observável seja alterado.
+
+Inicialmente, pode parecer que a refatoração é um processo ineficiente, pois pegamos um código que já está funcionando e o alteramos. Entretanto, as modificações realizadas são feitas com o objetivo de tornar o código fonte mais fácil de compreender e manter. Dessa forma, a refatoração permite que as futuras manutenções ou evoluções do \textit{software} sejam realizadas de forma mais rápida, eficiente e segura.
+
+\subsection{Por que devemos refatorar?}
+
+No desenvolvimento de \textit{software}, os efeitos da refatoração são parecidos com aqueles produzidos pela dispinibilização de testes unitários. Apesar de auxiliar em diversos problemas que podem acontencer durante a manutenção ou o desenvolvimento de um projeto, deve-se observar que a refatoração não é uma solução mágica que resolve todos os problemas em um projeto de software. Contudo, ela pode ser utilizada para resolver diversos problemas de software.
+
+\myparagraph{Melhora o design do código}
+
+O design interno de um código, com todas as alterações realizadas ao longo da vida da aplicação, tende a se degradar. Essas alterações para atingir um objetivo de curto prazo, sem muitas vezes entender a arquitetura do sistema, podem ocasionar a perda da estrutura. Um design ruim geralmente exige mais linhas de código para realizar uma mesma tarefa, muitas vezes porque a mesma coisa é feita em lugares diferentes \cite{fowler2020refatoracao}. Assim, um passo importante para melhorar o design do código é a remoção de código duplicado.
+
+\myparagraph{Facilita a compreensão do código}
+
+A programação é uma atividade de construir códigos para que eles possam ser interpretados por um computador e produza o resultado esperado ao final do processamento. No entanto, com esse pensamento, esquecemos o principal usuário do código produzido, o próprio desenvolver. Nesse sentido, é importante se preocupar se o código produzido é fácil de ser compreendido por outro desenvolvedor. Assim, a refatoração, nesse caso, pode ajudar a melhorar a legibilidade e comunicar melhor o que aquele pedaço de código faz.
+
+\myparagraph{Ajuda a encontrar \textit{bugs}}
+
+Melhorar o design e a legibilidade do código também implica em facilitar a identificação de \textit{bugs}. Conforme exemplifica \citeonline{fowler2020refatoracao}, a refatoração de um código gera um trabalho árduo de tentar entender o que o código faz e como ele faz. Esse processo de compreensão pode ajudar a identificar possíveis \textit{bugs} e a melhorar a robustez do código.
+
+\myparagraph{Acelera o processo de desenvolvimento}
+
+Parece contraintuitivo dizer que a refatoração acelera o processo de desenvolvimento, já que ela é um processo que demanda tempo para ser realizada. No entanto, a refatoração contínua do código fonte de uma aplicação permite que haja menos degradação do design do software, o que facilita a manutenção e desenvolvimento de novas funcionalidades. Um bom design interno permite saber facilmente como e onde devo fazer as alterações para acrescentar uma nva funcionalidade \cite{fowler2020refatoracao}. É possível observar na \figurename{ \ref{fig:design-bom-ruim}} a diferença de tempo necessário para desenvolver uma nova funcionalidade em um projeto com um design bom e um design ruim.
+
+\begin{figure}[H]
+    \centering
+    \caption{Tempo para o desenvolvimento de novas funcionalidades em um projeto com design bom e um design ruim}
+    \includegraphics[width=1.0\textwidth]{figuras/design-bom-ruim.png}
+    \fonte{\citeonline{fowler2020refatoracao}.}
+    \label{fig:design-bom-ruim}
+\end{figure}
