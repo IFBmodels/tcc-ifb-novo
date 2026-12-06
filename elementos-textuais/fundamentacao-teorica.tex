@@ -1,22 +1,13 @@
 \chapter{Fundamentação Teórica}
-% Descrever a finalidade do capítulo
-
-% Metodologia Ágil
-% Integração Contínua
-% Testes Automatizados
-% Polygon, Codeforces, BOCA, SQTPM, CD-MOJ
-
-% legenda da abnt fica em cima da figura
+\label{chp:fundamentacao-teorica}
 
 \section{Programação Competitiva}
 
 A Programação Competitiva é uma modalidade de competição utilizada para avaliar as habilidades dos competidores de resolverem problemas de computação aplicando conhecimentos de algoritmos e estruturas de dados. 
 
-De acordo com \citeonline{competitive-programming-4}, a diretiva principal da programação competitiva é ``Dado um problema bem conhecido da Ciência da Computação, resolva-o o mais rápido possível''. Nessa definição, é possível notar o componente competitivo dessas modalidades de problemas, em que os competidores, além de colocar em prática seus conhecimentos de Ciência da Computação, devem fazê-lo de forma rápida. Nesse sentido, podemos considerar que a programação competitiva é um esporte mental que permite aos competidores desenvolver plenamente suas habilidades de raciocínio algoritmico e preenche a lacuna entre a teoria e a aplicação prática dos algoritmos.
+De acordo com \citeonline{competitive-programming-4}, a diretiva principal da programação competitiva é ``Dado um problema bem conhecido da Ciência da Computação, resolva-o o mais rápido possível''. Nessa definição, é possível notar o componente competitivo dessas modalidades de problemas, em que os competidores, além de colocar em prática seus conhecimentos de Ciência da Computação, devem fazê-lo de forma rápida. Nesse sentido, podemos considerar que a programação competitiva é um esporte mental que permite aos competidores desenvolver plenamente suas habilidades de raciocínio algorítmico e preenche a lacuna entre a teoria e a aplicação prática dos algoritmos.
 
-% Nessas competições, as equipes participantes recebem um caderno com um conjunto 
-
-As competições, geralmente, são organizadas com a participação de diversas equipes, cada uma com três integrantes, que recebem um caderno com um conjunto de problemas divididos em diversas categorias como lógica, matemática, divisão e conquista, programação dinâmica, entre outros. O caderno de questões apresenta uma situação problema, o formato dos dados de entrada e saída e alguns exemplos de casos de teste. A partir dessas informações, os competidores devem desenvolver um algoritmo que resolva o problema proposto.
+As competições podem ser organizadas tanto de forma individual, como ocorre na OBI, quanto em equipes, a exemplo dos trios adotados no formato do ICPC e da Maratona de Programação da SBC. Em ambos os casos, os competidores recebem um caderno com um conjunto de problemas divididos em diversas categorias, como lógica, matemática, divisão e conquista, programação dinâmica, entre outras. O caderno de questões apresenta uma situação-problema, o formato dos dados de entrada e saída e alguns exemplos de casos de teste. A partir dessas informações, os competidores devem desenvolver um algoritmo que resolva o problema proposto.
 
 A solução do problema deve ser implementada em uma linguagem de programação aceita pelo juiz online e submetida a ele, que irá executar a solução enviada com diversos casos de teste secretos para avaliar se a solução proposta cumpriu com os requisitos de tempo de execução, utilização de memória e se apresentou o resultado correto ou não.
 
@@ -28,40 +19,42 @@ No âmbito internacional, a competição mais tradicional é a ICPC, que é real
 
 \section{Juízes Eletrônicos}
 
-Juízes Eletrônicos são programas responsáveis por fornecer mecanismos de submissão e correção automática. Assim, esses sistemas  permitem que os usuários submetam suas soluções para problemas de programação e recebam imediatamente o resultado da execução da solução proposta. A correção da submissão é realizada de forma automatizada, com base em diversos testes unitários secretos que são submetidos ao código elaborado pelo usuário e que avaliam se, com base em um algoritmo principal de resposta, a solução enviada cumpre com os requisitos de tempo de execução, utilização de memória e, principalmente, se apresentou os resultados esperados.
+Juízes Eletrônicos são programas responsáveis por fornecer mecanismos de submissão e correção automática. Assim, esses sistemas permitem que os usuários submetam suas soluções para problemas de programação e recebam imediatamente o resultado da execução da solução proposta. A correção da submissão é realizada de forma automatizada, com base em diversos casos de teste secretos que são submetidos ao código elaborado pelo usuário e que avaliam se, com base em um algoritmo principal de resposta, a solução enviada cumpre com os requisitos de tempo de execução, utilização de memória e, principalmente, se apresentou os resultados esperados.
 
-O veredito dos juízes eletrônicos podem ser divididos em duas categorias: acerto, informa que a solução submetida está correta e atende as restrições definidas no problema, e erro, que apresenta alguma informação sobre qual erro foi cometido. Os vereditos mais comuns apresentados pelos juízes online são:   \textit{Accepted} (AC), \textit{Wrong Answer} (WA), \textit{Time Limit Exceeded} (TLE), \textit{Memory Limit Exceeded} (MLE), \textit{Runtime Error} (RE), \textit{Compilation Error} (CE) \cite{codeforces-rules}, entre outros.
+Os vereditos dos juízes eletrônicos podem ser divididos em duas categorias: acerto, que informa que a solução submetida está correta e atende às restrições definidas no problema, e erro, que apresenta alguma informação sobre qual erro foi cometido. Os vereditos mais comuns apresentados pelos juízes online são \textit{Accepted} (AC), \textit{Wrong Answer} (WA), \textit{Time Limit Exceeded} (TLE), \textit{Memory Limit Exceeded} (MLE), \textit{Runtime Error} (RE) e \textit{Compilation Error} (CE) \cite{codeforces-rules}, entre outros, conforme sintetizado no \autoref{qua:vereditos}.
 
-\begin{table}[htbp]
+\begin{quadro}[htbp]
     \centering
     \caption{Vereditos dos Juízes Eletrônicos}
-    \begin{tabular}{c|c|p{8cm}}
+    \label{qua:vereditos}
+    \begin{tabular}{|c|c|>{\raggedright\arraybackslash}p{8cm}|}
         \hline
-        \textbf{Veredito} & \textbf{Sigla} & \textbf{Descrição}                                                            \\
-    \hline
-    \textit{Accepted}              & AC        & O programa submetido está correto e atende aos limites definidos no problema.     \\
-    \hline
-    \textit{Wrong Answer}          & WA        & O programa submetido apresentou resposta incorreta.                               \\
-    \hline
-    \textit{Time Limit Exceeded}   & TLE/TL    & O programa não terminou no tempo determinado nas restrições do problema.          \\
-    \hline
-    \textit{Memory Limit Exceeded} & MLE/ML    & O programa consumiu mais memória do que a determinada nas restrições do problema. \\
-    \hline
-    \textit{Runtime Error}         & RE        & A execução do programa terminou com um código de retorno diferente de 0.          \\
-    \hline
-    \textit{Compilation Error}     & CE        & Erro no momento de compilar o código submetido.                 \\
-    \hline                 
+        \textbf{Veredito} & \textbf{Sigla} & \textbf{Descrição} \\
+        \hline
+        \textit{Accepted}              & AC     & O programa submetido está correto e atende aos limites definidos no problema. \\
+        \hline
+        \textit{Wrong Answer}          & WA     & O programa submetido apresentou resposta incorreta. \\
+        \hline
+        \textit{Time Limit Exceeded}   & TLE/TL & O programa não terminou no tempo determinado nas restrições do problema. \\
+        \hline
+        \textit{Memory Limit Exceeded} & MLE/ML & O programa consumiu mais memória do que a determinada nas restrições do problema. \\
+        \hline
+        \textit{Runtime Error}         & RE     & A execução do programa terminou com um código de retorno diferente de 0. \\
+        \hline
+        \textit{Compilation Error}     & CE     & Erro no momento de compilar o código submetido. \\
+        \hline
     \end{tabular}
-\end{table}
+    \fonte{Adaptado de \citeonline{codeforces-rules}.}
+\end{quadro}
 
 
-Esses juízes eletrônicos são utilizados tanto como apoio no ensino de disciplinas de programação, seja nos cursos de Ensino Superior ou em cursos técnicos na área de Tecnologia da Informação, quanto em competições de programação, como em maratonas realizadas por algumas instituições de nível superior como, por exemplo, a Universidade de Brasília (UnB) que realiza a Maratona de Programação unballon\cite{unballoon}, a Maratona SBC de Programação e a International Collegiate Programming Contest (ICPC).
+Esses juízes eletrônicos são utilizados tanto como apoio no ensino de disciplinas de programação, seja em cursos de Ensino Superior ou em cursos técnicos na área de Tecnologia da Informação, quanto em competições de programação. Como exemplo, a Universidade de Brasília (UnB), por meio do projeto UnBalloon \cite{unballoon}, realiza a Maratona UnB de Programação e participa da Maratona SBC de Programação, etapa classificatória brasileira e sul-americana do \textit{International Collegiate Programming Contest} (ICPC).
 
-Ainda, os Juízes Eletrônicos podem ser disponibilizados via plataforma web, que nesses casos são denominados Juízes Online. As principais plataformas de juízes online são o Codeforces \cite{codeforces}, o Kattis \cite{kattis}, o Beecrowd \cite{beecrowd-site}, entre outros. No entanto, nem todas as plataformas oferecem ferramentas para a formatação de problemas.
+Além disso, os juízes eletrônicos podem ser disponibilizados como sistemas \textit{web}, sendo denominados Juízes Online. Essas plataformas integram um repositório de problemas, uma interface para submissão de código-fonte, mecanismos de compilação e execução isolada em ambiente controlado (\textit{sandbox}), avaliação automática de corretude e de limites de tempo e memória, bem como a gestão de competições e placares em tempo real \cite{online-judge-systems}. Entre as principais plataformas de juízes online destacam-se o Codeforces \cite{codeforces}, o Kattis \cite{kattis} e o AtCoder \cite{atcoder}, entre outros. No entanto, nem todas essas plataformas oferecem ferramentas dedicadas à formatação de problemas.
 
 \section{Contest-Driven Meta Online Judge - CD-MOJ}
 
-O Contest-Driven Meta Online Judge (CD-MOJ) consiste em um juiz online responsável por direcionar a execução e verificação de corretuda das soluções propostas pelos usuários para outros juízes online \cite{cd-moj}. Esse sistema foi implementado, administrado e é mantido por Bruno Ribas. O objetivo de desenvolvimento desse juiz online era de prover treinamento às equipes para a Maratona de Programação da Universidade Tecnológica Federal do Paraná (UTFPR).
+O \textit{Contest-Driven Meta Online Judge} (CD-MOJ) é um juiz online voltado ao gerenciamento unificado de competições (\textit{contests}) e placares, concebido originalmente para encaminhar a execução e a verificação de corretude das soluções submetidas a outros juízes online e evoluído para também realizar o julgamento local dos problemas \cite{cd-moj}. Esse sistema foi idealizado, implementado e é mantido por Bruno César Ribas, tendo como motivação inicial apoiar o treinamento das equipes para a Maratona de Programação da Universidade Tecnológica Federal do Paraná (UTFPR).
 
 O CD-MOJ é subdividido em 4 componentes para o usuário final:
 
@@ -72,55 +65,68 @@ O CD-MOJ é subdividido em 4 componentes para o usuário final:
     \item Logout - Encerra a sessão atual.
 \end{itemize}
 
-As linguagens de programação suportadas pelo CD-MOJ são as seguintes: Assembly (SPIM), C, C++, Java, Python 3, Pascal, Shell, Golang, JavaScript, OCaml, RISC-V e Rust.
+Entre as linguagens de programação suportadas pelo CD-MOJ, destacam-se C, C++, Java, Kotlin, Python 3, Go, Rust, Pascal, JavaScript, entre outras.
 
 
 \section{Ferramentas de Formatação}
 
-Ferramentas de Formatação são aplicações que simplificam a criação de problemas de programação competitiva. Essas ferramentas podem ser disponibilizadas por meio de uma plataforma web, como, por exemplo, o Polygon\footnote{https://polygon.codeforces.com/}, como podem ser utilizadas localmente, como é o caso da ferramenta cp-tools\footnote{https://github.com/edsomjr/competitive-problems-tools}. 
-
+Ferramentas de Formatação são aplicações que simplificam a criação de problemas de programação competitiva. Essas ferramentas podem ser disponibilizadas por meio de uma plataforma \textit{web}, como, por exemplo, o Polygon\footnote{\url{https://polygon.codeforces.com/}}, ou utilizadas localmente, como é o caso da ferramenta cp-tools\footnote{\url{https://github.com/edsomjr/competitive-problems-tools}}.
 
 \subsection{Polygon}
 
-% https://quangloc99.github.io/posts/polygon-codeforces-tutorial/
-O Polygon é uma plataforma de formatação de problemas de programação competitiva para serem disponibilizados no Codeforces. A plataforma foi desenvolvida por Mike Mirzayanov, criador do Codeforces, e possui como missão prover uma plataforma para criação de problemas. O Polygon apoia todo o ciclo de elaboração de problemas a escrita de enunciados, a preparação de dados de teste, a criação de modelos de solução, realizando o julgamento e a validação automática dos problemas \cite{polygon}. 
+O Polygon é uma plataforma de formatação de problemas de programação competitiva desenvolvida por Mike Mirzayanov, criador do Codeforces, com a missão de apoiar integralmente o ciclo de elaboração de problemas: a escrita de enunciados, a preparação de dados de teste, a criação de soluções de referência, o julgamento e a validação automática dos pacotes \cite{polygon}.
 
-A \figurename{ \ref{fig:polygon-tela-inicial}} apresenta a tela inicial do Polygon em que são exibidos os problemas que o usuário logado tem acesso.
+A \autoref{fig:polygon-tela-inicial} apresenta a tela inicial do Polygon, em que são exibidos os problemas aos quais o usuário autenticado tem acesso.
 
 \begin{figure}[htbp]
     \centering
     \caption{Tela Inicial do Polygon}
     \includegraphics[width=0.8\textwidth]{figuras/tela-inicial-polygon.png}
+    \fonte{o Autor, a partir de \citeonline{polygon}.}
     \label{fig:polygon-tela-inicial}
 \end{figure}
 
-Na \figurename{ \ref{fig:polygon-componentes}} é apresentada a tela de edição de um problema no Polygon. Nessa tela, o usuário pode definir o título do problema, a descrição do problema, o formato da entrada e saída, algumas notas sobre o problema e o tutorial de solução. 
+Na \autoref{fig:polygon-componentes} é apresentada a tela de edição de um problema no Polygon. Nessa tela, o usuário pode definir o título, a descrição, os formatos de entrada e saída, notas adicionais e o tutorial de solução.
 
 \begin{figure}[htbp]
     \centering
     \caption{Edição de Problema no Polygon}
     \includegraphics[width=0.8\textwidth]{figuras/plygon-edicao-problema.png}
+    \fonte{o Autor, a partir de \citeonline{polygon}.}
     \label{fig:polygon-componentes}
 \end{figure}
 
-Na tela de soluções, apresentada na \figurename{ \ref{fig:polygon-solucoes}}, o usuário pode adicionar soluções para o problema proposto e definir o tipo de veredito esperado para a solução. Ainda, o Polygon permite que o usuário adicione soluções em linguagens como C++, Java, Python, entre outras.
+Na tela de soluções, apresentada na \autoref{fig:polygon-solucoes}, o usuário pode adicionar soluções para o problema proposto e definir o tipo de veredito esperado para cada uma delas. Ainda, o Polygon permite que o elaborador cadastre soluções em linguagens como C++, Java e Python, entre outras.
 
 \begin{figure}[htbp]
     \centering
     \caption{Soluções de um problema}
     \includegraphics[width=0.8\textwidth]{figuras/polygon-solucoes.png}
+    \fonte{o Autor, a partir de \citeonline{polygon}.}
     \label{fig:polygon-solucoes}
 \end{figure}
 
-Dessa forma, o Polygon é uma ferramenta completa que fornece ao elaborador todas as ferramentas necessárias para a criação e publicação de problemas de programação competitiva na plataforma Codeforces.
+Além da edição de enunciados e do cadastro de soluções, o Polygon disponibiliza um conjunto de recursos voltados à confiabilidade técnica dos problemas \cite{polygon}. Por meio de geradores determinísticos e \textit{scripts} de geração, o autor produz conjuntos extensos e reprodutíveis de casos de teste; os validadores, implementados com a biblioteca \textit{testlib}, asseguram que todos os arquivos de entrada obedeçam estritamente ao formato e às restrições descritos no enunciado; e os corretores (\textit{checkers}), padronizados ou customizados com a mesma biblioteca, verificam a corretude das saídas geradas, contemplando inclusive problemas com múltiplas respostas válidas ou tolerância numérica. A plataforma oferece ainda o recurso de \textit{Invocations}, que permite executar soluções selecionadas contra os testes para auditar tempo de execução, consumo de memória e coerência entre vereditos esperados e obtidos; um sistema interno de controle de versão, com histórico de revisões (\textit{commits}) para o trabalho colaborativo entre elaboradores e revisores; e o empacotamento (\textit{Packages}), responsável por consolidar enunciado, casos de teste, soluções e corretores em pacotes versionados prontos para publicação no Codeforces ou importação por ferramentas externas via API.
+
+Dessa forma, o Polygon consolida-se como uma plataforma completa que fornece ao elaborador os recursos necessários para a criação, validação e publicação de problemas de programação competitiva.
 
 \subsection{cp-tools}
 
-O cp-tools é uma ferramenta de interface de linha de comandos desenvolvida para facilitar a formatação de problemas de programação competitiva. O funcionamento e estruturação dos arquivos da ferramenta foram influenciadas pelo Polygon, nesse sentido é possível perceber muitas similiaridades entre os dois projetoss. Além de permitir a criação de problemas de forma local, a ferramenta objetiva oferecer integração com várias plataformas de juízes online \cite{cp-tools}. Essa ferramenta foi desenvolvida por Edson Alves da Costa Júnior e pode ser obtida no repositório\footnote{https://github.com/edsomjr/competitive-problems-tools} oficial no GitHub.
+O cp-tools é uma ferramenta de interface de linha de comandos desenvolvida para facilitar a formatação de problemas de programação competitiva. O funcionamento e a estruturação dos arquivos da ferramenta foram influenciados pelo Polygon; nesse sentido, é possível perceber muitas similaridades entre os dois projetos. Além de permitir a criação de problemas de forma local, a ferramenta objetiva oferecer integração com várias plataformas de juízes online \cite{cp-tools}. Essa ferramenta foi desenvolvida por Edson Alves da Costa Júnior e pode ser obtida no repositório\footnote{\url{https://github.com/edsomjr/competitive-problems-tools}} oficial no GitHub.
 
-A primeira integração realizada pela ferramenta cp-tools foi com o formatador de problemas Polygon, que disponibiliza uma API para integração. Ainda, além de permitir a formatação de problemas, essa ferramenta oferece comandos para inicialização com a estrutura básica de arquivos necessários para criação de um problema, permite criar uma versão PDF de um problema exixstente, entre outras funcionalidades.
+A primeira integração realizada pela ferramenta cp-tools foi com o formatador de problemas Polygon, que disponibiliza uma API para integração. Ainda, além de permitir a formatação de problemas, essa ferramenta oferece comandos para inicialização com a estrutura básica de arquivos necessários para criação de um problema, permite criar uma versão PDF de um problema existente, entre outras funcionalidades.
 
-Por fim, é possível notar no README\footnote{https://github.com/edsomjr/competitive-problems-tools/blob/master/README.md} do projeto no GitHub que existe a intenção de realizar a integração da ferramenta com a plataforma MOJ\footnote{https://moj.naquadah.com.br/cgi-bin/index.sh} e implementação de suporte para problemas interativos.
+Por fim, é possível notar no README\footnote{\url{https://github.com/edsomjr/competitive-problems-tools/blob/master/README.md}} do projeto no GitHub que existe a intenção de realizar a integração da ferramenta com a plataforma MOJ\footnote{\url{https://moj.naquadah.com.br/cgi-bin/index.sh}} e implementação de suporte para problemas interativos.
+
+\subsection{MOJTools}
+
+O MOJTools\footnote{\url{https://github.com/cd-moj/mojtools}} é um conjunto de ferramentas desenvolvidas em \textit{shell script}, mantido por Bruno César Ribas, que implementa o julgamento local do CD-MOJ e apoia a preparação dos problemas publicados na plataforma \cite{mojtools}. Diferentemente do Polygon e do cp-tools, seu foco não é a elaboração inicial dos problemas, mas a verificação e a execução dos pacotes no formato adotado pelo CD-MOJ.
+
+No julgamento, o MOJTools compila e executa as submissões em ambiente isolado (\textit{sandbox}), com limites de tempo e memória, oferecendo suporte a diversas linguagens de programação. A saída produzida é comparada à esperada por meio do comparador padrão ou de corretores (\textit{checkers}) personalizados, inclusive aqueles implementados com a biblioteca \textit{testlib}. Além disso, a ferramenta calibra automaticamente o limite de tempo de cada problema a partir do tempo de execução das soluções de referência.
+
+Na preparação dos problemas, o MOJTools gera o enunciado a partir de um arquivo em Markdown, convertido por meio do Pandoc, e valida a estrutura do pacote. Essa validação verifica, entre outros itens, a presença do arquivo de autoria, das seções de entrada e saída do enunciado e de casos de exemplo, a correspondência entre os arquivos de entrada e saída e a aceitação das soluções de referência \cite{mojtools}.
+
+Dessa forma, o MOJTools e a DS Contest Tools atuam de maneira complementar: enquanto o primeiro valida, calibra e julga os pacotes no formato do CD-MOJ, a DS Contest Tools apoia a formatação local dos problemas e realiza a conversão para esse formato, contribuição detalhada no \autoref{chp:resultados}.
 
 \section{Sistema de Controle de Versionamento}
 
