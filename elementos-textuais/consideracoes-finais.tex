@@ -1,7 +1,23 @@
-\chapter{Considerações finais}
+\chapter{Considerações Finais}
 \label{chp:consideracoes-finais}
 
+Este trabalho teve como objetivo geral evoluir e refatorar a estrutura interna da ferramenta de formatação DS Contest Tools, com a meta de torná-la mais robusta, flexível e de fácil manutenção para auxiliar os elaboradores de problemas de programação competitiva. Considerado o estado anterior do projeto, consolidado no \autoref{chp:ds-contest-tools}, as intervenções realizads ao longo da execuão desse trabalho abrangeram tanto a reestruturação modular do código-fonte quanto a entrega de novas funcionalidades direcionadas à geração de formatos diversos, à automação da distribuição e à interoperabilidade com o ecossistema de juízes eletrônicos, conforme disposto no \autoref{chp:resultados}.
 
-% Sintetizar o trabalho realizado e indentificar se os objetivos foram atingidos.
-% Trabalhos futuros serão uma seção aqui
-% Materiais e métodos, resultados e discussão, considerações finais
+Em relação aos objetivos específicos estabelecidos no \autoref{chp:introducao}, observa-se que a customização do formato de PDF foi plenamente atingida por meio da refatoração do gerador da parte do projeto que gerava os arquivos bases para a produção desses arquivos. Para isso ser possível, foi indispensável a separação entre a geração de conteúdo em Python e a apresentação visual, delegada as classes LaTeX, o que permitiu disponibilizar quatro modelos selecionáveis, três novos (\texttt{icpc}, \texttt{polygon} e \texttt{atcoder}), além do formato original (\texttt{ds-contest-tools}), acompanhados de opções de linha de comando para seleção de classe, paginação dos cadernos e exibição de limites de tempo e de memória. Essa organização permitiu reduzir o acoplamento do módulo de formatação e viabilizou a incorporação de futuros de novos formatos sem alterações na lógica principal em Python.
+
+Da mesma forma, os objetivos relacionados à automação da entrega da aplicação e à verificação contínua das alterações foram cumpridos por meio da criação de fluxos com a utilização da ferramenta GitHub Actions. A esteira de \textit{deploy} no PyPI, apoiada em versionamento derivado de \textit{tags} Git e autenticação via \textit{Trusted Publishing} (OIDC), superou o antipadrão de implantação manual analisado no \autoref{chp:resultados} \cite{humble2014entrega} e facilitou a instalação da ferramenta e distribuição direta para os usuários finais. Por sua vez, a esteira de integração contínua passou a verificar sistematicamente a integridade de instalação e empacotamento (\textit{build}) da aplicação, bem como a documentação obrigatória da versão no \texttt{CHANGELOG.md} antes da publicação de novas \textit{releases}.
+
+Por fim, a conversão para a plataforma CD-MOJ foi atendida com sucesso, considerando as decisões de implementação de não adicionar dependências externas a DS Contest Tools, como é o caso do Pandoc, responsável por converter o arquivo Markdown para \textit{.html} e da ferramenta MOJTools, necessária para fazer a verificação da integridade do pacote gerado. Nesse sentido, é necessário que o usúario execute essas duas ferramentas independentemente.
+
+\section{Trabalhos Futuros}
+\label{sec:trabalhos-futuros}
+
+
+A partir dos resultados obtidos e das limitações identificadas, elencam-se as seguintes frentes prioritárias para a continuidade da evolução da DS Contest Tools:
+
+\begin{enumerate}
+    \item \textbf{Elaboração de testes automatizados para verificação do funcionamento da aplicação:} desenvolver uma suíte de testes automatizados capaz de validar o comportamento das funcionalidades da DS Contest Tools, incluindo a inicialização de pacotes, a geração de enunciados e cadernos de problemas nos diferentes formatos de PDF e a conversão entre plataformas, utilizando pacotes de problemas de referência.
+    \item \textbf{Adoção de analisador estático de código:} incorporar uma ferramenta de análise estática de código Python, como o Pylint\footnote{\url{https://pylint.readthedocs.io/}}, ao fluxo de desenvolvimento e à esteira de integração contínua. Essas ferramentas permitem identificar de maneira antecipada más práticas de desenvolvimento de \textit{software} e, ainda, estabelecer um padrão de organização de código necessária a futuras manutenções.
+    \item \textbf{Criação de esteira de atualização automatizada da documentação no MkDocs:} implementar um fluxo dedicado no GitHub Actions para publicar automaticamente a documentação da ferramenta no MkDocs\footnote{\url{https://www.mkdocs.org/}}, gerador de páginas estáticas já adotado pelo projeto. 
+    \item \textbf{Análise da disponibilização de formatos de PDF customizados pelo próprio usuário:} avaliar a viabilidade de permitir que o próprio usuário forneça e utilize modelos de PDF personalizados. Como a refatoração desacoplou a geração de conteúdo em Python da apresentação visual por meio de um contrato bem definido de macros LaTeX. pode ser interessante entender mecanismos para carregar classes \texttt{.cls} externas.
+\end{enumerate}

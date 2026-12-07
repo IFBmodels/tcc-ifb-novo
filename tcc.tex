@@ -24,11 +24,16 @@ brazil				% o último idioma é o principal do documento
 \usepackage{multirow}
 \usepackage{pdfpages}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 \usepackage{xurl}
 \usepackage[newfloat]{minted}
 \SetupFloatingEnvironment{listing}{name=Código, listname=Lista de códigos}
 \counterwithout{listing}{chapter}
 \providecommand*{\listingautorefname}{Código}
+
+% Página de um PDF incluída como figura, com borda fina ao redor.
+% Uso: \paginapdf[opções do \includegraphics]{arquivo.pdf}
+\newcommand{\paginapdf}[2][]{{\setlength{\fboxsep}{0pt}\fbox{\includegraphics[#1]{#2}}}}
 
 \begin{document}
 
@@ -121,7 +126,7 @@ brazil				% o último idioma é o principal do documento
 % ---
 % inserir lista de tabelas
 % ---
-\include{elementos-pre-textuais/lista-de-tabelas.tex}
+%\include{elementos-pre-textuais/lista-de-tabelas.tex}
 % ---
 
 % ---
@@ -149,36 +154,15 @@ brazil				% o último idioma é o principal do documento
 % ----------------------------------------------------------
 \textual
 
-% ---
-% Capítulo 1 — Introdução
-% ---
 \include{elementos-textuais/introducao.tex}
 
-% ---
-% Capítulo 2 — Fundamentação Teórica
-% ---
 \include{elementos-textuais/fundamentacao-teorica.tex}
 
-% ---
-% Capítulo 3 — DS Contest Tools
-% ---
 \include{elementos-textuais/ds-contest-tools.tex}
 
-% ---
-% Capítulo 4 — Materiais e Métodos
-% ---
-\include{elementos-textuais/materiais-metodos.tex}
+\include{elementos-textuais/resultados.tex}
 
-% ---
-% Capítulo 5 — Propostas de Contribuições (a ser substituído por resultados.tex conforme plano)
-% ---
-\include{elementos-textuais/contribuicoes.tex}
-%\include{elementos-textuais/resultados.tex}
-
-% ---
-% Capítulo 6 — Considerações Finais
-% ---
-%\include{elementos-textuais/consideracoes-finais.tex}
+\include{elementos-textuais/consideracoes-finais.tex}
 
 % ----------------------------------------------------------
 % ELEMENTOS PÓS-TEXTUAIS
@@ -207,12 +191,12 @@ brazil				% o último idioma é o principal do documento
 % Inicia os apêndices
 % ---
 
-%\begin{apendicesenv}
-%
-%% Imprime uma página indicando o início dos apêndices
-%\partapendices
-%\include{elementos-pos-textuais/apendice.tex}
-%\end{apendicesenv}
+\begin{apendicesenv}
+
+% Imprime uma página indicando o início dos apêndices
+\partapendices
+\include{elementos-pos-textuais/apendice.tex}
+\end{apendicesenv}
 % ---
 
 

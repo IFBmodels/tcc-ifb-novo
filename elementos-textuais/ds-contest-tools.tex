@@ -1,14 +1,13 @@
 \chapter{DS Contest Tools}
+\label{chp:ds-contest-tools}
 
-% \section{Introdução}
+A DS Contest Tools é uma ferramenta de interface de linha de comandos desenvolvida para auxiliar a preparação de competições de programação. Essa ferramenta foi inspirada no conjunto de ferramentas cp-tools\footnote{\url{https://github.com/edsomjr/competitive-problems-tools}}, elaborado pelo Prof. Edson Alves (UnB/FCTE). Diferentemente do cp-tools, a ferramenta DS Contest Tools baseia-se na biblioteca \textit{testlib}\footnote{\url{https://github.com/MikeMirzayanov/testlib}}, utilizada na plataforma Polygon\footnote{\url{https://polygon.codeforces.com/}} para a preparação de problemas de programação.
 
-A DS Contest Tools é uma ferramenta de interface de linha de comandos desenvolvida para auxiliar a preparação de competições de programação. Essa ferramenta foi inspirada no conjunto de ferramentas cptools\footnote{https://github.com/edsomjr/competitive-problems-tools} elaborada pelo Prof. Edson Alves (UnB/FCTE). Diferente da cptools, a ferramenta DS Contest Tools se baseia na biblioteca \textit{testlib}\footnote{https://github.com/MikeMirzayanov/testlib} utilizada na plataforma Polygon\footnote{https://polygon.codeforces.com/} para a preparação de problemas de programação.
+Nesse sentido, o fluxo de execução e a estruturação dos arquivos da ferramenta DS Contest Tools foram muito influenciados pelo Polygon. No entanto, a DS Contest Tools objetiva ser uma ferramenta mais abrangente, pois, além de oferecer recursos equivalentes aos da plataforma Polygon, permite a geração de cadernos de problemas para eventos de programação e a conversão de pacotes para as plataformas BOCA e SQTPM\footnote{\url{https://github.com/gptelles/sqtpm}}.
 
-Nesse sentido, o fluxo de execução e estruturação dos arquivos da ferramenta DS Contest Tools foi muito influenciada pelo Polygon. No entanto, a DS Contest Tools objetiva ser uma ferramenta mais completa, pois além de possuir as funcionalidades disponibilizadas pela plataforma Polygon, ela permite a geração de cadernos de problemas para realização de eventos de programação, a conversão de problemas para as plataformas BOCA e para a SQTPM\footnote{https://github.com/gptelles/sqtpm}.
+Essa ferramenta de formatação de problemas foi idealizada pelo Professor Daniel Saad com o objetivo de auxiliar a organização das competições de programação no âmbito do Distrito Federal e, ainda, como apoio ao ensino das disciplinas de programação ministradas nos cursos superiores do \textit{campus} Taguatinga. Com isso, inicialmente a funcionalidade principal da aplicação era auxiliar na escrita de problemas, geração de casos de teste, criação dos PDFs e conversão de pacotes para o formato do BOCA. No entanto, com o passar do tempo, surgiu a necessidade de aprimoramento da ferramenta com o objetivo de corrigir alguns \textit{bugs} recorrentes e também adicionar novas funcionalidades, como a conversão de problemas para o formato do SQTPM e a possibilidade de baixar problemas do Polygon e convertê-los para o formato da DS Contest Tools. Nesse contexto, o professor Daniel Saad propôs a evolução desse \textit{software} mediante o Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI), com o apoio do Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq). Com isso, a ferramenta DS Contest Tools foi aprimorada com a adição de novas funcionalidades, como a viabilização de comunicação via API REST com a plataforma Polygon, refatoração do código da ferramenta com o objetivo de tornar sua manutenção e evolução mais rápidas e confiáveis, documentação das funcionalidades existentes e produção de relatório de execução dos programas gabaritos, entre outras melhorias.
 
-Essa ferramenta de formatação de problemas foi idealizada pelo Professor Daniel Saad com o objetivo de auxiliar a organização das competições de programação no âmbito do Distrito Federal e, ainda, como apoio ao ensino das disciplinas de programação ministradas nos cursos superiores do \textit{campus} Taguatinga. Com isso,  inicialmente a funcionalidade principal da aplicação era auxilixar na escrita de problemas, geração de casos de teste, criação dos PDFs e conversão de pacotes para o formato do BOCA. No entanto, com o passar do tempo, surgiu a necessidade de aprimoramento da ferramenta com o objetivo de corrijir alguns \textit{bugs} recorrentes e, também adicionar novas funcionalidades, como a conversão de problemas para o formato do SQTPM e a possibilidade de baixar problemas do Polygon e convertê-los para o formato da DS Contest Tools. Nesse contexto, o professor Daniel Saad propos a evolução  desse \textit{software} mediante o Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) com o apoio do Conselho Nacional de Desenvolvimento Científico e Tecnológico. Com isso, a ferramenta DS Contest Tools foi aprimorada com a adição de novas funcionalidades, como a viabilização de comunicação via API Rest com a plataforma Polygon, refatoração do código da ferramenta com o objetivo de tornar sua manutenção e evolução mais rápida e confiável, documentação das funcionalidades existentes, produção de relatório de execução dos programas gabaritos entre outras funcionalidades.
-
-A descrição completa das funcionalidades da DS Contest Tools pode ser encontrada no domínio https://danielsaad.com/ds-contest-tools/, criado durante o Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI). Nessa seção, será apresentado como a ferramenta DS Contest Tools está estruturada e como ela pode ser utilizada para a preparação de competições de programação.
+A descrição completa das funcionalidades da DS Contest Tools pode ser encontrada no domínio \url{https://danielsaad.com/ds-contest-tools/}, criado durante o projeto PIBITI. Neste capítulo, será apresentado como a ferramenta DS Contest Tools está estruturada e como ela pode ser utilizada para a preparação de competições de programação.
 
 \section{Instalação}
 
@@ -19,105 +18,99 @@ instalar a aplicação com a utilização do gerenciador de pacotes do Python.
 
 \section{Inicialização de um problema}
 
-A inicialização de um problema é a primeira etapa para iniciar a formatação. Com a utilização da ferramenta DS Contest Tools, isso é realizado com a utilização da \textit{flag} \textit{init} seguida do nome do problema a ser criado. A partir disso, a ferramenta cria a estrutura de diretórios e arquivos necessários para a formatação de um problema. A árvore de diretórios criada na inicialização de um problema é a seguinte:
+A inicialização é a primeira etapa do processo de formatação de um problema. Na DS Contest Tools, essa etapa é realizada por meio do subcomando \texttt{init} seguido do nome do diretório do problema a ser criado, aceitando ainda as opções \texttt{-i}/\texttt{--interactive}, para problemas interativos, e \texttt{-g}/\texttt{--grader}, para problemas com \textit{grader}. A partir dessa execução, a ferramenta gera a estrutura básica de diretórios e arquivos necessária à elaboração do pacote, conforme apresentado na \autoref{fig:tree-init}.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[scale=0.8]{figuras/folders-tree.pdf}
     \caption{Árvore de diretórios e arquivos criada na inicialização de um problema}
+    \includegraphics[width=0.35\textwidth]{figuras/folders-tree.pdf}
+    \fonte{o Autor}
     \label{fig:tree-init}
 \end{figure}
 
 
 \section{Formatação de um problema}
 
-% Descrever o interador dos tipos de problemas
-% https://codeforces.com/blog/entry/45307
-% https://www.geeksforgeeks.org/interactive-problems-in-competitive-programming/
-% https://quangloc99.github.io/posts/polygon-codeforces-tutorial/
+A formatação de um problema de programação competitiva abrange a elaboração de um conjunto de artefatos indispensáveis à sua preparação e validação. Dependendo da plataforma utilizada, esses artefatos podem variar, mas, em geral, é necessário definir um contexto para o problema com a determinação dos limites e formatos esperados de entrada e saída, elaborar soluções que produzam respostas corretas, incorretas ou que extrapolem os limites de memória e tempo de execução, criar um programa que gere casos de teste de forma automatizada, definir um corretor e elaborar um validador para os testes gerados. Para problemas interativos, torna-se necessário elaborar ainda um programa especial denominado interador.
 
-% Descrever os componentes necessários ao fluxo
-A formatação de um problema de programação competitiva abrange a elaboração de componentes necessários para a formatação de um problema. Dependendo da plataforma de elaboração utilizada, esses componentes podem variar, mas em geral, na elaboração de problemas de programação competitiva, é necessário definir um contexto para o problema a ser resolvido com a determinação dos limites e formatos esperados de entrada e saída, elaborar soluções que gerem respostas corretas, incorretas, extrapolem os limites de memória ou tempo de execução, criar um programa que produza casos de teste de forma automatizada, definir um corretor para o problema proposto e, por fim, elaborar um validador para os testes gerados. Ainda, para problemas interativos, será necessário elaborar um programa especial denominado interador. 
-
-Na ferramenta DS Contest Tools,a construção de um problema é feita a partir dos seguintes componentes:
+Na ferramenta DS Contest Tools, a construção de um problema é feita a partir dos seguintes componentes:
 
 \myparagraph{Contextualização e definição do domínio do problema}
 
-A contextualização do problema é o componente em que o elaborador do problema descreve o problema a ser resolvido com o máximo de detalhes possíveis. Essa descrição deve ser clara e objetiva de forma com que o competidor consiga compreender o problema proposto e implementar uma solução que seja capaz de solucionar o problema. Nesse contexto, a contextualização deve conter a definição do formato de entrada e saída esperados, as restrições do problema, como, por exemplo, o limite de memória máximo que pode ser utilizado, o tempo limite de execução e se a entrada é numérica ou textual. Ainda, podemos dividir a contextualização em quatro partes: descrição, entrada, saída e notas sobre o 
-problema. Ainda, pode-se mencionar a existência de uma parte relativa ao tutorial do problema, que é opcional. Essa compartimentalização busca apenas facilitar a elaboração do problema, pois, na execução da aplicação, essas partes são unidas em um único arquivo de descrição do problema e gerado o PDF.
+A contextualização do problema é o componente em que o elaborador descreve a situação a ser resolvida com o máximo de detalhes possíveis. Essa descrição deve ser clara e objetiva, de modo que o competidor compreenda o desafio proposto e consiga implementar uma solução adequada. Nesse contexto, a contextualização deve conter a definição dos formatos de entrada e saída esperados e as restrições do problema --- como o limite máximo de memória, o tempo limite de execução e a natureza numérica ou textual dos dados. Essa descrição é dividida em quatro partes: descrição, entrada, saída e notas sobre o problema. Além disso, existe uma parte opcional relativa ao tutorial de solução. Essa compartimentalização facilita a autoria, pois, durante a execução da aplicação, as partes são reunidas em um único documento para a geração do PDF.
 
 \myparagraph{Arquivo de configuração}
 
 O arquivo de configuração é utilizado para armazenar todas as informações relacionadas ao problema. Nesse sentido, deve-se observar que para cada problema elaborado existe um arquivo de configuração em que serão definidas informações como o nome do problema, o tipo de problema, as restrições de memória e tempo de execução, as soluções para o problema, entre outras informações. Assim, apenas com o correto preenchimento desse arquivo é possível a formatação de um problema com a utilização da ferramenta DS Contest Tools. 
 
-A estrutura do arquivo de configuração adotado pela ferramenta DS Contest Tools é a seguinte: 
+A estrutura do arquivo de configuração adotado pela ferramenta DS Contest Tools é apresentada no \autoref{lst:problem-json}.
 
-\begin{minted}[fontsize=\footnotesize, baselinestretch=1, xleftmargin=0.23\textwidth]{json}
+\begin{listing}[htbp]
+    \caption{Estrutura do arquivo de configuração \texttt{problem.json}}
+    \label{lst:problem-json}
+    \begin{SingleSpace}
+\begin{minted}[fontsize=\scriptsize, baselinestretch=0.85, frame=single, breaklines=true]{json}
 {
-    "version": "1.0",
-    "problem": {
-        "title": "",
-        "event": "",
-        "time_limit": 1.0,
+    "version" : "1.0",
+    "problem" : {
+        "title" : "",
+        "event" : "",
+        "time_limit" : 1,
         "memory_limit_mb": 256,
         "input_file": "stdin",
         "output_file": "stdout",
-        "interactive": false,
+        "interactive" : false,
         "grader": false,
-        "subject": {
-            "en_us": [
-                ""
-            ],
-            "pt_br": [
-                ""
-            ],
-            "es": [
-                ""
-            ]
+        "subject" : {
+            "en_us" : [""],
+            "pt_br" : [""],
+            "es" : [""]
         }
     },
-    "author": {
-        "name": "",
-        "affiliation": "",
-        "country": "",
-        "email": ""
+    "author" : {
+        "name" : "",
+        "affiliation" : "",
+        "country" : "",
+        "email" : ""
     },
     "build": {
-        "run_generator": true,
-        "run_validator": true,
+        "run_generator" : true,
+        "run_validator" : true,
         "produce_outputs": true,
-        "run_checker": true,
-        "run_all_solutions": true,
-        "run_specific_solution": "",
-        "generate_io_only": false,
-        "generate_pdf_only": false,
-        "cpu_count": 0,
-        "build_pdf": true,
-        "pdf_format": "ds-contest-tools",
-        "io_samples": 3
+        "run_checker" : true,
+        "run_all_solutions" : true,
+        "run_specific_solution" : "",
+        "generate_io_only" : false,
+        "generate_pdf_only" : false,
+        "cpu_count": "automatic",
+        "pdf_format": "ds",
+        "io_samples_path": ["input/1","input/2","input/3"]
     },
-    "solutions": {
-        "main-ac": "",
-        "alternative-ac": [],
-        "wrong-answer": [],
-        "time-limit": [],
-        "time-limit-or-ac": [],
-        "time-limit-or-memory-limit": [],
-        "memory-limit": [],
-        "presentation-error": [],
-        "runtime-error": []
+    "solutions" : {
+        "main-ac" : "",
+        "alternative-ac" : [],
+        "wrong-answer" : [],
+        "time-limit" : [],
+        "time-limit-or-ac" : [],
+        "time-limit-or-memory-limit" : [],
+        "memory-limit" : [],
+        "presentation-error" : [],
+        "runtime-error" : []
     },
-    "polygon_config": {
-        "id": ""
+    "polygon_config" : {
+        "id" : ""
     },
-    "boca_config": {
-        "time_limit": 1,
-        "number_of_repetitions": 1,
-        "maximum_memory_mb": 512,
-        "maximum_output_size_kb": 24096
+    "boca_config" : {
+        "number_of_repetitions" :  1,
+        "maximum_memory_mb" : 512,
+        "maximum_output_size_kb" : 4096
     }
+
 }
 \end{minted}
+    \end{SingleSpace}
+    \fonte{o Autor}
+\end{listing}
 
 \myparagraph{Tipos de Soluções}
 
@@ -145,18 +138,19 @@ Programa responsável por realizar a comparação entre as respostas esperadas e
 
 Em problemas interativos, o elaborador do problema também deverá implementar um programa especial denominado interador, responsável por realizar a comunicação entre a solução elaborada pelo competidor participante e o juiz. O interador é responsável por realizar a comunicação entre a submissão do competidor e o juiz, de forma que a saída do interador é enviada como entrada para a solução submetida pelo participante e a saída do programa submetido é enviada como entrada para o interador. Assim, o interador realiza a comunicação entre o competidor e o juiz de forma dinâmica, em que o competidor deve ser capaz de analisar as respostas enviadas pelo juiz e alterar seu comportamento de acordo com as respostas recebidas.
 
-% Padronizar os nomes com os dos títulos
-% Mudar a ordem do Makefile
-% Incluir o relatório de execução dos programas gabaritos
+A \autoref{fig:fluxo-problema} apresenta o fluxo geral de execução adotado pela DS Contest Tools na formatação e validação de um problema, integrando os componentes descritos nesta seção.
 
+% TODO (Autor): avaliar padronizar rótulos PT/EN e reexportar figuras/ds-contest-tools.drawio de forma mais leve (ds-contest-tools.pdf atual pesa 1,71 MiB).
 \begin{figure}[htbp]
     \centering
     \caption{Fluxo de execução da formatação de um problema}
-    \includegraphics[scale=0.6]{figuras/ds-contest-tools.pdf}
+    \includegraphics[width=0.8\textwidth]{figuras/ds-contest-tools.pdf}
+    \fonte{o Autor}
     \label{fig:fluxo-problema}
 \end{figure}
 
 \section{Geração dos Cadernos de Problemas}
+\label{sec:geracao-cadernos}
 
 A ferramenta DS Contest Tools permite a geração tanto do caderno completo para a realização de uma competição de programação quanto a geração de um caderno individual para um problema específico. Atualmente, apenas é possível a geração de cadernos com a estrutura padrão definida para a ferramenta de formatação.
 

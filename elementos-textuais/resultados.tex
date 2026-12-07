@@ -1,38 +1,452 @@
 \chapter{Resultados}
 \label{chp:resultados}
 
-% detalhar o que foi feito e apresentar os resultados obtidos, considerando os objetivos propostos no Capítulo \ref{chp:introducao}.
-% O capítulo de contribuições não será mais necessário, pois agora estaremos com os objetivos atingidos e os resultados obtidos.
+Este capítulo apresenta os materiais e métodos adotados e os resultados alcançados para cada um dos objetivos específicos definidos, detalhando as entregas realizadas, as decisões tomadas durante o desenvolvimento das soluções e as limitações encontradas.
 
-% Em relação aos objetivos propostos para o trabalho, o objetivo relacionado aos problemas do tipo grader foi substituído
-% pelo conversão dos problemas do tipo grader para o formato da ferramenta CD-MOJ.
+\section{Materiais e Métodos}
 
-% No que se refere à esteira de deploy, essa implementação foi realizada com sucesso, permitindo que todo o versionamento, testes e 
-% disponibilização da ferramenta DS Contest Tools seja feito de forma automatizada, garantindo que a versão mais recente da ferramenta 
-% esteja sempre disponível para o usuário final.
+As ferramentas utilizadas no desenvolvimento e na validação das alterações realizadas durante a evolução do projeto buscou manter a compatibilidade com o código Python existente, mantendo as ferramentas já utilizadas para o empacotamento da solução. A adoção do GitHub Actions foi motivada por sua integração nativa ao repositório do projeto e por oferecer um pacote de execuções gratuitas para repositórios públicos. Para o empacotamento e a publicação no PyPI, foram adotadas ferramentas oficiais do Python (\texttt{setuptools}, \texttt{setuptools-scm}, \texttt{build} e \texttt{twine}). Por sua vez, o TeX Live e o Pandoc deram suporte, respectivamente, à compilação dos múltiplos formatos de PDF e à conversão de enunciados para o formato exigido pelo CD-MOJ. O \autoref{qua:materiais-ferramentas} resume as escolhas feitas.
 
-% A implementação dos formatos de PDF foi realizada com sucesso, disponibilizando 3 formatos diferentes para o usuário final, 
-% sendo eles: 
-% o formato utilizado na Maratona de Programação da SBC, 
-% o formato utilizado pelo Codeforces e 
-% o formato utilizado pela plataforma AtCoder.
+\begin{quadro}[htbp]
+    \centering
+    \caption{Ferramentas adotadas no desenvolvimento e na validação da DS Contest Tools}
+    \label{qua:materiais-ferramentas}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{7.6cm}|}
+        \hline
+        \textbf{Ferramenta} & \textbf{Versão} & \textbf{Justificativa da escolha} \\
+        \hline
+        Python & 3.10.12 (local) / 3.10 (CI e publicação) & Continuidade da base de código da DS Contest Tools e compatibilidade mínima declarada ($\ge 3.10$). \\
+        \hline
+        \texttt{setuptools} e \texttt{setuptools-scm} & $\ge 68.0.0$ e $\ge 8$ & Construção padronizada do pacote Python com derivação automática da versão a partir das \textit{tags} Git. \\
+        \hline
+        \texttt{build} e \texttt{twine} & Versões vigentes no executor & Geração dos arquivos (\texttt{sdist} e \textit{wheel}) e validação de metadados previamente ao envio ao PyPI. \\
+        \hline
+        Git & 2.34.1 & Controle de versão distribuído, rastreabilidade de alterações e marcação semântica de lançamentos. \\
+        \hline
+        GitHub Actions & \nolinkurl{ubuntu-latest} \nolinkurl{setup-python@v5}, \nolinkurl{github-script@v7}, \nolinkurl{gh-action-pypi-publish@release/v1}) & Automação nativa e gratuita da esteira de CI/CD em repositório público, com suporte a \textit{Trusted Publishing} (OIDC). \\
+        \hline
+        TeX Live (\texttt{pdflatex} e \texttt{pdfjam}) & TeX Live 2022 (\texttt{pdfTeX 1.40.22}) & Compilação dos enunciados e tutoriais a partir das classes \texttt{.cls} e montagem de cadernos de provas. \\
+        \hline
+        Pandoc & 2.9.2.1 & Conversão de enunciados escritos em LaTeX para o formato Markdown esperado pelo ecossistema CD-MOJ/MOJTools. \\
+        \hline
+        \texttt{g++} e \texttt{make} & 11.4.0 e 4.3 & Compilação de soluções, geradores, validadores e corretores no fluxo de construção de problemas. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
 
-% No que se refere aos testes, foi realizada apenas um teste de build da ferramenta, para verificar se a ferramenta ainda estava 
-% consistente. No entanto, não foi possível realizar testes mais complexos, como testes de integração e testes de unidade, devido 
-% à falta de tempo para a implementação desses testes.
 
-% Além disso, para algumas implementações foram necessárias refatorações no código da ferramenta DS Contest Tools, 
-% para que fosse possível implementar as novas funcionalidades.
+\section{Customização do Formato do PDF}
 
-% Foi adotado o CHANGELOG com validação via esteira de deploy, com o objetivo que o contribuidor da ferramenta documente as 
-% alterações realizadas, garantindo que a documentação da ferramenta esteja sempre atualizada.
+A disponibilização de diferentes formatos de PDF corresponde ao primeiro objetivo desse trabalho. Nesse contexto, a implementação dessa necessidade do usuário final exigiu a refatoração do módulo de geração de enunciados.
 
-% Foi disponibilizada documentação da ferramenta DS Contest Tools, com o objetivo de auxiliar o usuário final a utilizar 
-% a ferramenta de forma mais eficiente. A documentação está disponível no repositório da ferramenta, no GitHub. Por exemplo,
-% existe uma documentação específica para ser lançada uma nova release da aplicação, com todas as orientações necessárias, inclusive,
-% orientações para casos de contigência, caso a release não publicada corretamente no PyPI.
+\subsection{Refatoração do Gerador de Enunciados}
 
-% Ainda, além dos objetivos propostos, foram implementadas algumas melhorias não previstas inicialmente, como a implementação
-% da opção para identificação da versão da aplicação. Foram implementadas outras opções para melhorar a geração dos cadernos de provas,
-% como a opção de gerar o caderno de provas com a numeração das páginas, a opção de gerar o caderno de provas com a numeração das 
-% questões e a opção de gerar o caderno de provas com a numeração das alternativas.
+A geração de cadernos em PDF era realizada por meio de um módulo Python (\texttt{latexutils.py}) que previa de modo fixo no código como o documento seria estruturado, o que dificultava a manutenção, pois se tratava de um código monolítico muito extenso, em que a apresentação visual se misturava diversas vezes com lógica de negócios e organização estrutura da ferramenta. Inicialmente, foi pensando em refatorar o módulo utilizando os padrões de projeto Factory Method, responsável por instanciar os objetos corretos e o padrão Strategy, que define uma família de algoritmos, encapsula cada um deles e os torna intercambiáveis. Contudo, após a apresentação do projeto de conclusão de curso, foi recomendada a utilização de classes Latex intercambiáveis, que seriam responsáveis por definir a organização visual do documento final gerado. Por sua vez, o módulo Python responsável por gerar o conteúdo do documento, seria responsável apenas por definir o que seria apresentado na versão em PDF do documento, não sendo mais responsável com a organização visual do mesmo. Dessa forma, a refatoração do módulo de geração de enunciados optou por utilizar diferentes classes Latex disponibilizadas para o usuários final.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Fluxo de geração de PDF antes e depois da refatoração do formatador LaTeX}
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.8cm and 0.9cm,
+        box/.style={rectangle, draw=black!75, rounded corners=2pt, fill=gray!8, align=center, font=\footnotesize, minimum height=1.05cm, text width=2.9cm, inner sep=4pt},
+        clsbox/.style={rectangle, draw=blue!70!black, rounded corners=2pt, fill=blue!6, align=center, font=\footnotesize, minimum height=1.05cm, text width=3.9cm, inner sep=4pt},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
+        lbl/.style={font=\bfseries\small, anchor=west}
+    ]
+        % Antes
+        \node[lbl] (t1) at (-0.2, 1.15) {Antes};
+        \node[box] (a1) at (1.5, 0) {\texttt{latexutils.py}\\(\texttt{print\_to\_latex})\\Realiza o parser dos arquivos de enunciado e gera o \texttt{.tex} final};
+        \node[box, right=of a1] (a2) {\texttt{.tex} com visual embutido e \texttt{maratona.cls} fixa};
+        \node[box, right=of a2] (a3) {\texttt{pdflatex}\\Ferramenta externa que gera o PDF final a partir do \texttt{.tex}};
+        \node[box, right=of a3, text width=2.2cm] (a4) {PDF único\\(\texttt{maratona})};
+        \draw[arr] (a1) -- (a2);
+        \draw[arr] (a2) -- (a3);
+        \draw[arr] (a3) -- (a4);
+
+        % Depois
+        \node[lbl] (t2) at (-0.2, -1.65) {Depois};
+        \node[clsbox] (d1) at (1.5, -2.8) {\texttt{LatexFormatter}\\Funções comuns a todos os formatos de PDF};
+        \node[clsbox, right=of d1] (d2) {\texttt{config.LATEX\_FORMATS}\\ define 4 classes \texttt{.cls} + apoio sob demanda (.sty)};
+        \node[clsbox, right=of d2] (d3) {\texttt{pdflatex}\\Ferramenta externa que gera o PDF final a partir do \texttt{.tex}};
+        \node[clsbox, right=of d3, text width=2.2cm] (d4) {PDF customizado\\ conforme seleção do usuário};
+        \draw[arr] (d1) -- (d2);
+        \draw[arr] (d2) -- (d3);
+        \draw[arr] (d3) -- (d4);
+    \end{tikzpicture}%
+    }
+    \fonte{o Autor}
+    \label{fig:pdf-antes-depois}
+\end{figure}
+
+O acoplamento entre o código Python e os modelos visuais passou a ocorrer exclusivamente por meio de um contrato de macros LaTeX implementado por todas as classes \texttt{.cls}, sintetizado no \autoref{qua:contrato-macros}. Os formatos disponíveis são registrados em uma única estrutura central (\texttt{config.LATEX\_FORMATS}), que alimenta automaticamente as opções aceitas pela CLI, a validação do \texttt{problem.json} e o gerenciamento dos arquivos de apoio em \texttt{util/pdfutils.py}.
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Contrato de macros LaTeX implementado pelas classes de formato de PDF}
+    \label{qua:contrato-macros}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{6.4cm}|}
+        \hline
+        \textbf{Macro / ambiente} & \textbf{Argumentos} & \textbf{Papel no documento} \\
+        \hline
+        \texttt{Problema} & rótulo, título, tempo, memória & Abre o enunciado de um problema sem exibição de autor. \\
+        \hline
+        \texttt{ProblemaAutor} & rótulo, título, tempo, memória, autor & Abre o enunciado de um problema com exibição de autor. \\
+        \hline
+        \texttt{\textbackslash Evento} & nome do evento & Define o cabeçalho do evento; argumento vazio suprime o cabeçalho. \\
+        \hline
+        \texttt{\textbackslash Entrada}, \texttt{\textbackslash Saida}, \texttt{\textbackslash Interacao}, \texttt{\textbackslash Notas} & --- & Títulos padronizados das seções do enunciado (emitidos conforme existência). \\
+        \hline
+        \texttt{\textbackslash ExemploEntrada} e \texttt{Exemplo} & --- & Delimita o bloco de casos de exemplo de entrada e saída. \\
+        \hline
+        \texttt{\textbackslash CasoExemplo} & --- & Inicia um caso de exemplo (a classe decide zebrado, caixa ou numeração). \\
+        \hline
+        \texttt{\textbackslash LinhaExemplo} & entrada, saída & Formata uma linha de entrada e saída de um caso de exemplo. \\
+        \hline
+        \texttt{Tutorial} & título, autor & Estrutura o documento do tutorial na mesma identidade visual do enunciado. \\
+        \hline
+        \texttt{\textbackslash NumerarPaginas} & --- & Ativa o rodapé de paginação (\textit{Página X de Y}). \\
+        \hline
+        \texttt{\textbackslash Paginacao} & página inicial, total & Ajusta a numeração contínua de páginas na montagem de cadernos. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
+
+A arquitetura adotada permitiu que outros formatos fossem facilmente adicionados sem a necessidade de alterações na lógica de tratamento definida na classe Python responsável pela produção do documento Latex. Isso pode ser comprovado durante o próprio desenvolvimento da aplicação, pois inicialmente foi realizada a refatoração e disponibilizada apenas o formato já existente na própria aplicação (\texttt{ds-contest-tools}). Após a realização de testes e verificação da corretude da lógica do programa, os formatos \texttt{polygon}, \texttt{atcoder} e \texttt{icpc} foram incorporados apenas com a criação de suas respectivas classes \texttt{.cls} e o registro em \texttt{config.LATEX\_FORMATS}, sem exigir alterações na hierarquia ou na lógica do formatador Python.
+
+\subsection{Formatos Disponibilizados}
+
+A evolução disponibilizou três novos formatos selecionáveis além do formato já existente, totalizando quatro opções de apresentação visual para os enunciados e cadernos de problemas: \texttt{ds-contest-tools} (padrão original), \texttt{icpc} (modelo da Maratona de Programação da SBC), \texttt{polygon} (modelo Codeforces/Polygon) e \texttt{atcoder} (modelo AtCoder).
+
+Para visualizar o resultado alcançado pela implementação dos diferentes formatos de PDF, o problema \textit{Espetinho do Barbosinha}, elaborado pelo Prof. Daniel Saad, foi disponibilizado nos quatro formatos da versão publicada atual da aplicação (\texttt{v1.2.3}). A representação visual pode ser verificada de forma completa nas páginas do apêndice \autoref{apd:formatos-pdf}.
+
+\subsection{Opções de Geração de PDF}
+
+Além dos formatos selecionáveis, foram adicionadas opções de linha de comando aplicáveis tanto quanto à construção individual de problemas (\texttt{build}) quanto à montagem de cadernos completos (\texttt{contest}), resumidas no \autoref{qua:opcoes-pdf}.
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Opções de linha de comando implementadas para customização da geração de PDF}
+    \label{qua:opcoes-pdf}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+        \hline
+        \textbf{Opção} & \textbf{Comandos} & \textbf{Comportamento implementado} \\
+        \hline
+        \texttt{-lc}, \nolinkurl{--latex-class} & \texttt{build}, \texttt{contest} & Seleciona o formato de PDF entre \texttt{ds-contest-tools}, \texttt{icpc}, \texttt{polygon} e \texttt{atcoder}; a lista de opções é obtida dinamicamente de \nolinkurl{config.LATEX\_CLASSES}. \\
+        \hline
+        \nolinkurl{--page-numbers} & \texttt{build}, \texttt{contest} & Ativa o rodapé ``Página X de Y'' (ou ``Page X of Y'' no \texttt{polygon}); no caderno para competição, calcula paginação contínua entre os problemas. \\
+        \hline
+        \texttt{--limits} & \texttt{build}, \texttt{contest} & Ativa a exibição do limite de tempo e do limite de memória no cabeçalho do problema. \\
+        \hline
+        \texttt{--author} & \texttt{contest} & Ativa a exibição do autor do problema no cabeçalho. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
+
+No que se refere à precedência das configurações de formatação, a opção executada pela linha de comando possui prevalência sobre as configurações definidas nos arquivos de configuração do problema (\texttt{problem.json}). 
+
+
+\section{\textit{Deploy} Automatizado no PyPI}
+
+O processo de distribuição da ferramenta DS Contest Tools foi automatizado mediante a utilização da criação de uma esteira de integração contínua no GitHub Actions, que realiza o \textit{build} do pacote, a verificação da integridade da aplicação, validação da versão e, finalmente a publicação no repositório oficial PyPI. A esteira \textit{deploy} foi estruturada em três passos: realização de teste e empacotamento da aplicação, criação da \textit{tag} para \textit{release} e publicação no repositório PyPI.
+
+Antes da criação dessa automação, a distribuição da ferramenta só era possível mediante a clonagem do repositório, compilação do pacote localmente e instalação manual do pacote gerado. Ainda, era possível a utilização da aplicação diretamente dos arquivos do repositório, mediante a utilização do arquivo \texttt{run.py}, que permitia a execução da aplicação sem a necessidade de instalação. Ou seja, não existia um processo de distribuição facilitado para o usuário final. Existia a possibilidade de o pacote ser gerado manualmente pelo mantenedor da ferramente e enviado de forma manual para o repositório do Python. No entanto, esse processo exigia muitos ações repetitivas e sujeitas a erros humanos, inclusive, esquecer de lançar uma versão nova da aplicação. Isso caracteriza o antipadrão de implantação manual, que entende-se como uma prática incorreta que gera diversos efeitos negativos \cite{neill2011antipatterns}.
+
+Para superar esse gargalo, adotou-se a prática de Entrega Contínua, que automatiza o empacotamento, a verificação e a liberação do \textit{software} até o usuário final \cite{humble2014entrega}. A solução foi orientada pelos princípios de entrega propostos por \citeonline{humble2014entrega}, principalmente, tornar o processo confiável e repetível, automatizar ao máximo as etapas suscetíveis a erro humano e manter todos os artefatos de configuração e implantação sob controle de versão. Para implementar a automação, escolheu-se o GitHub Actions por operar de forma nativa a partir de arquivos YAML versionados no próprio repositório, acionados por eventos de desenvolvimento \cite{github-actions}, e por não incorrer em custos financeiros em repositórios públicos \cite{github-actions-cost}. Os elementos que compõem a esteira são:
+
+\begin{enumerate}
+    \item \textbf{Versionamento Semântico derivado do Git (\texttt{setuptools\_scm}):} para que o versionamento fosse mantido de forma clara e previsível para o mantenedor da aplicação, adotou-se o esquema \textit{Major.Minor.Patch} do Versionamento Semântico \cite{semver}. A edição manual da versão foi eliminada, utilizando-se o \texttt{setuptools\_scm} para derivar a versão do pacote a partir da \textit{tag} Git mais recente, garantindo correspondência exata entre a \textit{tag} \texttt{vX.Y.Z} e o pacote publicado. Durante a compilação do pacote pela esteira de \textit{deploy}, o \texttt{setuptools\_scm} gera o arquivo \nolinkurl{ds_contest_tools/_version.py}, que expõe a versão do pacote em \texttt{\_\_version\_\_} recuperada da \textit{tag} git, garantido, assim, que a versão da aplicação seja configurada de forma dinâmica.
+    \item \textbf{Criação automática de \textit{tag} (\texttt{tag-release.yml}):} essa automatização é acionada quando um \textit{pull request} para  \texttt{master} é solicitado. Ainda, foi criada uma situação de contingência em que ela pode ser disparada de forma manual por \texttt{workflow\_dispatch}. O fluxo extrai a versão SemVer \texttt{X.Y.Z} do título do PR (aceitando convenções como \texttt{Release v1.2.0}, \texttt{chore(release): 1.2.0} ou \texttt{v1.2.0}, conforme descrito na documentação do repositório \cite{ds-contest-tools-docs}), verifica se a \textit{tag} ainda não existe, cria a \textit{tag} anotada \texttt{vX.Y.Z} em nome de \nolinkurl{github-actions[bot]} e dispara explicitamente a publicação via \nolinkurl{actions/github-script@v7} (\nolinkurl{createWorkflowDispatch} em \nolinkurl{refs/tags/vX.Y.Z}, com até três tentativas espaçadas de 3~s para propagação da referência). A \textit{tag} enviada no título do PR é validada contra o arquivo \texttt{CHANGELOG.md} e contra a versão derivada do Git (\texttt{setuptools\_scm}) para evitar inconsistências.
+    \item \textbf{Publicação segura no PyPI (\texttt{publish-pypi.yml}):} acionado por \textit{push} de \textit{tag} ou por \texttt{workflow\_dispatch}, valida estritamente a versão recebida, antes mesmo do \textit{checkout} impedindo envios acidentais a partir da \texttt{master}, gera os artefatos \texttt{sdist} e \texttt{wheel} com \texttt{python -m build}, necessário para envio do pacote, confere metadados via \texttt{twine check dist/*} e publica no PyPI usando \textit{Trusted Publishing} (OIDC) pela ação \texttt{pypa/gh-action-pypi-publish@release/v1} disponibilizada pelo próprio PyPI.
+\end{enumerate}
+
+É possível visualizar a esteira de lançamento completa sintetizada na \autoref{fig:fluxo-release}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Fluxo automatizado de validação, geração de \textit{tag} e publicação no PyPI}
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.55cm and 0.65cm,
+        stepbox/.style={rectangle, draw=black!75, rounded corners=2pt, fill=gray!8, align=center, font=\footnotesize, minimum height=1.0cm, text width=3.0cm, inner sep=4pt},
+        gate/.style={diamond, draw=orange!80!black, fill=orange!10, align=center, font=\scriptsize, aspect=1.7, inner sep=2pt},
+        okbox/.style={rectangle, draw=green!55!black, rounded corners=2pt, fill=green!8, align=center, font=\footnotesize, minimum height=1.0cm, text width=2.4cm, inner sep=4pt},
+        errbox/.style={rectangle, draw=red!70!black, rounded corners=2pt, fill=red!8, align=center, font=\scriptsize, minimum height=0.75cm, text width=1.9cm, inner sep=3pt},
+        arr/.style={-{Stealth[length=2.1mm]}, thick, draw=black!75}
+    ]
+        \node[stepbox] (pr) {PR de \textit{release}\\para \texttt{master}};
+        \node[stepbox, right=of pr] (ci) {\texttt{ci-pr-validation}\\build + CHANGELOG};
+        \node[stepbox, right=of ci] (merge) {Revisão \texttt{CODEOWNERS}\\+ \textit{merge}};
+        \node[stepbox, right=of merge] (tag) {\texttt{tag-release.yml}\\cria \textit{tag} \texttt{vX.Y.Z}};
+        \node[gate, below=0.9cm of tag] (ref) {\texttt{ref} é \textit{tag}\\\texttt{vX.Y.Z}?};
+        \node[errbox, right=0.8cm of ref] (fail) {Falha proposital\\(bloqueia envio)};
+        \node[stepbox, left=0.85cm of ref] (bld) {\texttt{python -m build}\\(\texttt{setuptools\_scm})};
+        \node[stepbox, left=0.65cm of bld] (tw) {\texttt{twine check}\\(\texttt{sdist} + \texttt{wheel})};
+        \node[okbox, left=0.65cm of tw] (pypi) {PyPI via OIDC\\(\textit{Trusted Publishing})};
+
+        \draw[arr] (pr) -- (ci);
+        \draw[arr] (ci) -- (merge);
+        \draw[arr] (merge) -- (tag);
+        \draw[arr] (tag) -- node[right, font=\scriptsize] {\texttt{workflow\_dispatch}} (ref);
+        \draw[arr] (ref) -- node[above, font=\scriptsize] {não} (fail);
+        \draw[arr] (ref) -- node[above, font=\scriptsize] {sim} (bld);
+        \draw[arr] (bld) -- (tw);
+        \draw[arr] (tw) -- (pypi);
+    \end{tikzpicture}%
+    }
+    \fonte{o Autor}
+    \label{fig:fluxo-release}
+\end{figure}
+
+A atuação da trava de validação da referência em \texttt{publish-pypi.yml} é ilustrada na \autoref{fig:deploy-rejeicao-tag}: em um disparo manual (\texttt{workflow\_dispatch}) realizado sobre a \textit{tag} malformada \texttt{refs/tags/v.1.2.2}, o fluxo foi interrompido propositalmente antes do \textit{checkout} com uma anotação de erro exigindo o padrão \texttt{vX.Y.Z}, impedindo o envio fora do formato esperado ao PyPI.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Falha proposital no \texttt{publish-pypi.yml} ao rejeitar a \textit{tag} malformada \texttt{v.1.2.2}}
+    \includegraphics[width=\textwidth]{figuras/deploy-rejeicao-tag-malformada.png}
+    \fonte{o Autor}
+    \label{fig:deploy-rejeicao-tag}
+\end{figure}
+
+O impacto operacional na entrega de \textit{software} pode ser analisada no \autoref{qua:lancamento-antes-depois}, destacando a eliminação das etapas manuais e a simplificação direta da instalação pelos usuários finais (\texttt{pip install ds-contest-tools}).
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Comparativo do processo de lançamento de versões antes e depois da esteira de \textit{deploy}}
+    \label{qua:lancamento-antes-depois}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+        \hline
+        \textbf{Etapa} & \textbf{Antes} & \textbf{Depois} \\
+        \hline
+        Definição da versão & Edição manual de \texttt{version} no \texttt{pyproject.toml}. & Derivada do título do PR e da \textit{tag} Git (\texttt{setuptools\_scm}), sem editar código. \\
+        \hline
+        Verificação de empacotamento & Manual, sem verificação automática em PRs. & Executada automaticamente em todo PR que altera código. \\
+        \hline
+        Registro de mudanças & Inexistente. & \texttt{CHANGELOG.md} (Keep a Changelog), conferido pela CI em lançamentos. \\
+        \hline
+        Revisão e governança & Informal. & Obrigatória via \texttt{CODEOWNERS} e modelo padronizado de PR. \\
+        \hline
+        Criação de \textit{tag} e artefatos & Manual na máquina local do mantenedor. & Automatizada em executor do GitHub Actions a partir da \textit{tag} \\
+        \hline
+        Publicação e credenciais & Nenhuma versão no PyPI; exigiria \textit{token} pessoal. & \textit{Trusted Publishing} (OIDC) no PyPI, sem segredo armazenado. \\
+        \hline
+        Instalação pelo usuário & \texttt{git clone}, \texttt{python -m build} e \texttt{pip install dist/*.whl}. & \texttt{pip install ds-contest-tools}. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
+
+Além disso, foi criado um modelo simplificado de governança e a documentação do ciclo de entrega foram formalizadas no repositório oficial com a criação de \texttt{.github/CODEOWNERS} (exigindo revisão dos mantenedores previstos nesse arquivo), \texttt{.github/pull\_request\_template.md}, \texttt{CHANGELOG.md}, \texttt{docs/pull-requests.md} e \texttt{docs/release-process.md}. Este último documento inclui três procedimentos de contingência.
+
+Na \autoref{fig:pr-template-codeowners}, observa-se a aplicação prática desses mecanismos de governança na tela de abertura de um \textit{pull request} no GitHub. Observa-se que a descrição é preenchida automaticamente pelo modelo \texttt{.github/pull\_request\_template.md}, orientando o usuário sobre a aprovação obrigatória e sobre as regras de título e atualização do \texttt{CHANGELOG.md} para lançamentos, enquanto o mantenedor definido em \texttt{.github/CODEOWNERS} (\texttt{danielsaad}) é atribuído automaticamente como revisor na barra lateral direita.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Tela de abertura de \textit{pull request} com o modelo padronizado e revisor atribuído via \texttt{CODEOWNERS}}
+    \includegraphics[width=\textwidth]{figuras/pull-request-template-codeowners.jpg}
+    \fonte{o Autor}
+    \label{fig:pr-template-codeowners}
+\end{figure}
+
+
+\section{Integração Contínua}
+
+A esteira de integração contínua implementada em \textit{.github/workflows/ci-pr-validation.yml} verifica apenas a integridade da aplicação, realizando a instalação e \textit{build} do pacote em Python 3.10 e verificando versão no arquivo \texttt{CHANGELOG.md}; não foi desenvolvido nenhuma esteira de execução de testes unitários e não foram utilizadas ferramentas de análise estática de código nesta integração. Nesse sentido, essa automação verifica apenas se a aplicação está integra, detectando falhas de empacotamento ou omissões de registro antes da integração à \textit{branch} principal.
+
+Ele organiza-se em dois trabalhos independentes:
+
+\begin{itemize}
+    \item \textbf{Verificação de integridade (\texttt{test-and-build}):} essa etapa do fluxo, inspeciona quais arquivos foram modificados com a utilização do comando \texttt{git diff --name-only} e ignora a etapa de realização do empacotamento do \textit{software} quando for identificado que a alteração restringe-se apenas à documentação ou administração (\texttt{docs/}, \texttt{README.md}, \texttt{.gitignore} ou \texttt{.github/CODEOWNERS}). Essa decisão foi tomada para evitar atrasos desnecessários na aprovação de \textit{pull requests} que não alteram o código-fonte e que não impactam a integridade do pacote. Ainda, mudanças na documentação não alteram funcionalidades da aplicação, portanto, não há necessidade de realizar o empacotamento do \textit{software}, criação de versões novas e publicação no PyPI.
+    \item \textbf{Validação do \texttt{CHANGELOG.md} (\texttt{validate-release-version}):} avalia o título do \textit{pull request} utilizando expressão regular. Caso o título indique um lançamento de uma nova versão, quando é identificado que o título possui o formato (\texttt{X.Y.Z}), exige a presença do cabeçalho literal \texttt{\#\# [X.Y.Z]} no \texttt{CHANGELOG.md}, reprovando o PR em caso de ausência.
+\end{itemize}
+
+A \autoref{fig:ci-reprovacao-pr-87} apresenta o erro exibido pelo GitHub Actions na reprovação de um PR solicitado. É possível observar o comportamento da esteira de integração contínua quando a versão definida pelo contribuinte não está corretamente definida no arquivo ou não se encontra representado no formato esperado no arquivo \texttt{CHANGELOG.md}. 
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Erro na validação de versão no \texttt{CHANGELOG.md} pela CI no PR~\#87}
+    \includegraphics[width=0.9\textwidth]{figuras/ci-reprovacao-pr-87.png}
+    \fonte{o Autor}
+    \label{fig:ci-reprovacao-pr-87}
+\end{figure}
+
+\section{Conversão para o Formato do CD-MOJ}
+
+A conversão de pacotes do formato da DS Contest Tools para o formato do CD-MOJ (\texttt{dsct convert\_to moj}) atende ao quarto objetivo específico. Conforme apresentado no \autoref{chp:fundamentacao-teorica} \cite{cd-moj,mojtools}, um pacote do CD-MOJ exige enunciado em Markdown sem título nem exemplos embutidos (\texttt{docs/enunciado.md}, contendo as seções \texttt{\#\# Entrada} e \texttt{\#\# Saída}), metadados (\texttt{conf}, \texttt{author}, \texttt{tags}), casos de teste pareados com exemplos prefixados por \texttt{sample} (\texttt{tests/input/} e \texttt{tests/output/}), soluções categorizadas em \texttt{sols/\{good,wrong,slow,pass\}/} e \textit{scripts} opcionais de correção especial em \texttt{scripts/}. 
+
+A implementação do conversor para o CD-MOJ não foi tão complexa, pois é possível realizar um pareamento do que os componentes de cada projeto são responsáveis. Com base no \autoref{qua:moj-campos}, é possível notar que as duas ferramentas organizam as informações de um problema de maneiras distintas. Na DS Contest Tools, os metadados concentram-se em um único arquivo de configuração, o \texttt{problem.json} (\autoref{lst:problem-json}), e as demais informações são separadas por diferentes diretórios \texttt{statement/}, \texttt{src/}, \texttt{input/} e \texttt{output/}. No CD-MOJ, não há arquivo de configuração central: as informações distribuem-se em arquivos menores (\texttt{conf}, \texttt{author} e \texttt{tags}), e a própria localização de cada arquivo determina a fua função, de modo que uma solução localizada em \texttt{sols/slow/} é tratada como \textit{Time Limit Exceeded}, um teste cujo nome começa com \texttt{sample} é exibido como exemplo e a extensão do arquivo define a linguagem da solução. Dessa forma, a conversão consiste em decompor o \texttt{problem.json} e reposicionar os componentes do problema segundo essas convenções, conforme ilustrado no \autoref{lst:moj-arvores}.
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Correspondência entre os campos do \texttt{problem.json} e o pacote do CD-MOJ}
+    \label{qua:moj-campos}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+        \hline
+        \textbf{Campo do \texttt{problem.json}} & \textbf{Representação no CD-MOJ} & \textbf{Tratamento na conversão} \\
+        \hline
+        \texttt{title} & Metadado do problema na plataforma (\texttt{.moj-id}); não pode constar no enunciado. & Gravado em \texttt{.moj-id}, quando o arquivo existe (\texttt{adjust\_title}). \\
+        \hline
+        \texttt{event} & Sem campo próprio; o evento corresponde a uma coleção ou competição da plataforma. & Anexado entre parênteses ao nome do autor em \texttt{author} (\texttt{fill\_author}). \\
+        \hline
+        \texttt{time\_limit} & Sem campo correspondente: o limite é calibrado por linguagem e gravado no arquivo \texttt{tl}. & Não transportado. \\
+        \hline
+        \texttt{memory\_limit\_mb} & Chave \texttt{MEMLIMITMB} do \texttt{conf}. & Copiado (\texttt{fill\_conf}). \\
+        \hline
+        \texttt{input\_file}, \texttt{output\_file} & Implícitos: a submissão sempre lê da entrada padrão e escreve na saída padrão. & Não transportados. \\
+        \hline
+        \texttt{interactive} & Árbitro instalado em \texttt{scripts/} e seção \texttt{\#\# Interação} no enunciado. & Não convertido. \\
+        \hline
+        \texttt{subject} (\texttt{en\_us}, \texttt{pt\_br}, \texttt{es}) & Arquivo \texttt{tags}, com uma \textit{tag} por linha prefixada por \texttt{\#}. & Listas \texttt{en\_us} e \texttt{pt\_br} concatenadas, sem remoção de repetições; \texttt{es} descartada (\texttt{fill\_tags}). \\
+        \hline
+        \texttt{author.name} & Arquivo \texttt{author}. & Copiado (\texttt{fill\_author}). \\
+        \hline
+        \texttt{build.io\_samples} & Testes cujo nome começa com \texttt{sample}. & Cópia dos $k$ primeiros testes como \texttt{sample1} a \texttt{sample}$k$ (\texttt{copy\_tests}). \\
+        \hline
+        Demais campos de \texttt{build} & Sem equivalente: o pacote contém os testes já gerados, e o enunciado é renderizado em HTML pela plataforma. & Ignorados. \\
+        \hline
+        \texttt{solutions} & Diretórios de \texttt{sols/} (\autoref{qua:moj-solucoes}). & Parcial (\texttt{copy\_solutions}). \\
+        \hline
+        \texttt{polygon\_config}, \texttt{boca\_config} & Sem equivalente (configurações de outras plataformas). & Ignorados. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
+
+
+
+\begin{listing}[htbp]
+    \caption{Correspondência entre a estrutura de um problema na DS Contest Tools e o pacote gerado para o CD-MOJ}
+    \label{lst:moj-arvores}
+    \begin{SingleSpace}
+\begin{minted}[fontsize=\scriptsize, baselinestretch=0.9, frame=single, breaklines=true]{text}
+DS Contest Tools                            CD-MOJ
+problema/                                   problema/
+|-- problem.json -------------------------> |-- conf, author, tags (e .moj-id)
+|-- statement/*.tex -- Pandoc ------------> |-- docs/enunciado.md
+|-- imagens da raiz ----------------------> |-- docs/ (imagens)
+|-- input/1..N ---------------------------> |-- tests/input/001..N, sample1..k
+|-- output/1..N --------------------------> |-- tests/output/001..N, sample1..k
+|-- src/ (soluções) ----------------------> |-- sols/{good,wrong,slow}/
+|-- src/checker.cpp -- moj checker -------> |-- scripts/checker.cpp, compare.sh
+`-- src/ + PDFs (enunciado e tutorial) ---> |-- original/
+                                            `-- generator/ (criado vazio)
+\end{minted}
+    \end{SingleSpace}
+    \fonte{o Autor}
+\end{listing}
+
+A diferença mais relevante entre os formatadores está relacioanda ao limite de tempo. Na DS Contest Tools, o elaborador do problema declara um valor fixo no campo \texttt{time\_limit}, aplicado igualmente a todas as linguagens e exibido no cabeçalho do enunciado.Por sua vez, no CD-MOJ, o limite não é definido de maneira fixa, mas medido utilizando um calibrador, o pior tempo das soluções corretas de cada linguagem é multiplicado pelo fator \texttt{calibrafactor} e o resultado é utilizado para definir qual será o tempo limite para aquele problema \cite{mojtools}. Por esse razão, no desenvolvimento do conversor não foi transportado o campo \texttt{time\_limit}.
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Correspondência entre as categorias de solução da DS Contest Tools e os diretórios do CD-MOJ}
+    \label{qua:moj-solucoes}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+        \hline
+        \textbf{Categoria no \texttt{problem.json}} & \textbf{Diretório no CD-MOJ} & \textbf{Tratamento na conversão} \\
+        \hline
+        \texttt{main-ac}, \texttt{alternative-ac} & \texttt{sols/good/} & Copiadas. Não existe distinção entre as soluções corretas. \\
+        \hline
+        \texttt{wrong-answer} & \texttt{sols/wrong/} & Copiadas. \\
+        \hline
+        \texttt{time-limit} & \texttt{sols/slow/} & Copiadas. \\
+        \hline
+        \texttt{memory-limit}, \texttt{runtime-error} & \texttt{sols/wrong/}, que admite reprovação por outros vereditos. & Não existe correspondência. \\
+        \hline
+        \texttt{presentation-error} & Depende do corretor adotado pelo problema. & Não existe correspondência. \\
+        \hline
+        \texttt{time-limit-or-ac}, \texttt{time-limit-or-memory-limit} & Sem equivalente. & Não existe correspondência. \\
+        \hline
+        --- & \texttt{sols/pass/} (soluções que passam no limite) e \texttt{sols/upcoming/}. & Não existe correspondência. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor}
+\end{quadro}
+
+Assim, com base nesse entendimento do funcionamento das duas ferramentas, foi possível desenvolver um conversor entre os dois formatos. É importante ressaltar que, por decisão de implementação, o Pandoc e a ferramenta \texttt{moj} (responsável pela execução do \texttt{moj checker}) não foram incorporados como dependências do pacote da DS Contest Tools, permanecendo como ferramentas externas ao ambiente de execução.
+
+\section{Refatoração da Arquitetura}
+
+Para atender ao objetivo geral de tornar a ferramenta mais robusta, flexível e sustentável, realizou-se uma reestruturação abrangente na estrutura do projeto antes e durante a implementação das novas funcionalidades. Conforme define \citeonline{fowler2020refatoracao}, a refatoração consiste em modificar a estrutura interna do \textit{software} para torná-lo mais fácil de entender e menos custoso de alterar, sem modificar seu comportamento final. No contexto da DS Contest Tools, refatorar previamente foi imprescindível pelos motivos apontados pelo autor: conter a degradação do \textit{design} acumulada em evoluções anteriores, eliminar duplicações, melhorar a legibilidade do código para futuros colaboradores e viabilizar a incorporação de novos recursos.
+
+Foi realizada uma restruturação das pastas do projeto com o objetivo de organizá-los de forma lógica, de forma com que fosse possível localizar mais facilmente as regras negociais aplicadas.No entanto, não foi possível reestruturar de forma global o projeto, de forma que apenas os módulos que estavam no espopo desse trabalhos foram restruturados de forma mais intensa. 
+
+No estado anterior do projeto, módulos utilitários, modelos de domínio, enumerações e lógica de apresentação coexistiam na raiz do pacote \texttt{ds\_contest\_tools/}, com destaque para \texttt{metadata.py} (667 linhas concentrando sete classes distintas) e \texttt{latexutils.py} (266 linhas acoplando regras de negócio e formatação LaTeX). Após a refatoração, os módulos foram reorganizados nos subpacotes \texttt{core/}, \texttt{models/}, \texttt{enumarate/} e \texttt{util/}, reduzindo \texttt{metadata.py} para 65 linhas (exclusivamente \texttt{Paths} e \texttt{singleton}) e \texttt{latexutils.py} para 51 linhas. O \autoref{lst:arvore-modulos} contrasta a organização dos módulos antes e depois da reestruturação.
+
+\begin{listing}[htbp]
+    \caption{Comparação da estrutura interna de módulos do pacote \texttt{ds\_contest\_tools}}
+    \label{lst:arvore-modulos}
+    \begin{SingleSpace}
+\begin{minted}[fontsize=\scriptsize, baselinestretch=0.9, frame=single, breaklines=true]{text}
+ANTES                                   DEPOIS 
+ds_contest_tools/                       ds_contest_tools/
+|-- builder.py, contest.py, config.py   |-- builder.py, contest.py, config.py
+|-- fileutils.py, htmlutils.py          |-- core/
+|-- jsonutils.py, latexutils.py (266L)  |   `-- latex_formatter.py
+|-- pdfutils.py, utils.py               |-- enumarate/
+|-- metadata.py (667L, 7 classes)       |   |-- problem_answer.py, status.py
+|-- boca.py, checker.py, logger.py      |   `-- statement_files.py (novo)
+|-- moj.py, polygon_*.py, sqtpm.py      |-- metadata.py
+|-- toolchain.py                        |-- models/
+`-- parsers/                            |   |-- build_options.py (novo)
+                                        |   `-- problem.py, solution.py, statistics.py
+                                        |-- parsers/
+                                        `-- util/
+                                            |-- fileutils.py, htmlutils.py, jsonutils.py
+                                            `-- latexutils.py, pdfutils.py, utils.py
+\end{minted}
+    \end{SingleSpace}
+    \fonte{o Autor}
+\end{listing}
+
+O \autoref{qua:refatoracoes-fowler} relaciona as principais intervenções estruturais realizadas ao catálogo de refatorações de \citeonline{fowler2020refatoracao}.
+
+\begin{quadro}[htbp]
+    \centering
+    \caption{Refatorações aplicadas na DS Contest Tools mapeadas ao catálogo de Fowler}
+    \label{qua:refatoracoes-fowler}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
+        \hline
+        \textbf{Refatoração (Fowler)} & \textbf{Módulos afetados} & \textbf{Efeito arquitetural obtido} \\
+        \hline
+        \textit{Extração de Classes} & \texttt{metadata.py} $\rightarrow$ \texttt{models/} e \texttt{enumarate/} & Separação de \texttt{Problem}, \texttt{Solution}, \texttt{Test}, \texttt{Statistic}, \texttt{Status} e \texttt{ProblemAnswer} em módulos coesos (667 $\rightarrow$ 65 linhas). \\
+        \hline
+        \textit{Mover Funções} & Raiz $\rightarrow$ \texttt{util/} & Agrupamento de utilitários de arquivos, JSON, HTML, LaTeX e PDF. \\
+        \hline
+    \end{tabular}
+    \fonte{o Autor, a partir de \citeonline{fowler2020refatoracao}}
+\end{quadro}
+
+
+\section{Contribuições Não Previstas}
+
+Durante a execução do trabalho, foram incorporadas melhorias não previstas inicialmente nos objetivos específicos, motivadas por necessidades práticas de usabilidade, compatibilidade e segurança:
+
+\begin{itemize}
+    \item \textbf{Consulta de versão (\texttt{-v}/\texttt{--version}) e mensagem de boas-vindas:} foi implementada a opção nativa para que o usuário consiga consultar a versão instalada no seu computador. Essa funcionalidade consomm diretamente a variável \texttt{\_\_version\_\_} definida no momento em que o pacote é gerado pelo \texttt{setuptools\_scm}, vinculando a CLI à \textit{tag} Git da esteira de \textit{deploy}. Ainda, antes dessa implementação, executar a ferramenta sem nenhum argumento produzia erro do \texttt{argparse}. Agora, caso seja executado o comando sem nenhum argumento, por padrão, é exibido uma mensagem de boas-vindas, versão, endereço da documentação, conforme demonstrado em \autoref{lst:cli-version}.
+    \item \textbf{Padronização do comando para \texttt{dsct}:} anteriormente, o \textit{entry point} definido no arquivo de \textit{build} era \texttt{dscontest}, o que estava incompátivel com a documentação disponibilizada, pois a documentação instruía o usuário a digitar \texttt{ds-contest-tools}após a instalação. A troca para \texttt{dsct} encurtou o uso cotidiano e alinhou a documentação e com o arquivo de definição das configurações de  empacotamento.
+    \item \textbf{Correção de vulnerabilidade em dependência:} após alerta emitido pelo grafo de dependências do GitHub para a versão fixada de \texttt{requests}, foi realizada a atualização da restrição para \texttt{requests>=2.33.0}.
+\end{itemize}
+
+\begin{listing}[htbp]
+    \caption{Saída da CLI sem argumentos e com \texttt{--version} antes e depois}
+    \label{lst:cli-version}
+    \begin{SingleSpace}
+\begin{minted}[fontsize=\scriptsize, baselinestretch=0.9, frame=single, breaklines=true]{text}
+# ANTES
+$ dscontest --version
+usage: ds-contest-tools [-h] COMMAND ...
+ds-contest-tools: error: the following arguments are required: COMMAND
+
+# DEPOIS
+$ dsct --version
+Welcome to ds-contest-tools!
+Version 1.2.3
+Website: https://danielsaad.com/ds-contest-tools/
+\end{minted}
+    \end{SingleSpace}
+    \fonte{o Autor}
+\end{listing}
